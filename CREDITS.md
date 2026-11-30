@@ -4,9 +4,6 @@ Todos os assets abaixo são **CC0** (domínio público dedicado) ou **domínio p
 Não há obrigação legal de atribuição, mas os créditos ficam registrados aqui por cortesia
 e para rastrear a origem de cada arquivo. Baixados em 26/11/2026.
 
-## Personagem
-- `assets/characters/arthur/partes/*`, `arthur_busto.png` — desenhos originais do autor do jogo.
-
 ## Áudio (`assets/audio/`)
 
 | Arquivo(s) | Origem | Autor | Licença |
