@@ -10,9 +10,8 @@ export const CHAR_ORIGIN_Y = (392 + 24) / CHAR_H;
 export const CHAR_SCALE = 0.66;
 
 const chars = [];
-// o Arthur é montado pelo rig (assets/characters/arthur/rig.json + partes/)
+// Arthur e Clara são montados por peças (rig.json + partes/), sem quadros desenhados
 for (let i = 0; i < 2; i++) {
-  chars.push([`clara_idle_${i}`, `assets/characters/daughter/clara_idle_${i}.png`]);
   chars.push([`mae_idle_${i}`, `assets/characters/parents/mae_idle_${i}.png`]);
   chars.push([`pai_idle_${i}`, `assets/characters/parents/pai_idle_${i}.png`]);
 }

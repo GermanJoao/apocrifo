@@ -269,7 +269,7 @@ export const ROOMS = {
 // Dados visuais das personagens não jogáveis
 export const NPC_TYPES = {
   // scale: altura relativa ao Arthur (os adultos são mais altos)
-  clara: { frames: ['clara_idle_0', 'clara_idle_1'], name: 'Clara', scale: 0.98 },
+  clara: { frames: [], name: 'Clara', scale: 0.98 }, // montada por peças (rig); sem quadros de reserva
   mae: { frames: ['mae_idle_0', 'mae_idle_1'], walk: ['mae_andar_0', 'mae_andar_1', 'mae_andar_2', 'mae_andar_3'], name: 'Mãe', scale: 1.08 },
   pai: { frames: ['pai_idle_0', 'pai_idle_1'], walk: ['pai_andar_0', 'pai_andar_1', 'pai_andar_2', 'pai_andar_3'], name: 'Pai', scale: 1.14 },
 };

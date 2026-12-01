@@ -16,6 +16,13 @@ export class Npc {
       this.rig = new Rig(scene, type, x, y);
       this.sprite = this.rig.container;
       this.scaleMul = def.rigScale || 1;
+    } else if (!def.frames.length) {
+      // rig não carregou e não há quadros de reserva: marcador discreto para o jogo seguir
+      console.error(`[npc] ${type}: rig não carregou e não há quadros de reserva`);
+      this.sprite = scene.add.rectangle(x, y, 60, 250, 0x3a1d74).setOrigin(0.5, 1);
+      this.sprite.setFlipX = () => this.sprite;
+      this.sprite.setTint = () => this.sprite;
+      this.scaleMul = 1;
     } else {
       this.sprite = scene.add.sprite(x, y, def.frames[0]).setOrigin(0.5, CHAR_ORIGIN_Y);
       this.sprite.play(`${type}-idle`);

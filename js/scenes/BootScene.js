@@ -54,6 +54,7 @@ export class BootScene extends Phaser.Scene {
 
   _makeAnimations() {
     for (const [type, def] of Object.entries(NPC_TYPES)) {
+      if (def.frames.length < 2) continue; // personagem montado por peças (rig)
       this.anims.create({
         key: `${type}-idle`,
         frames: [{ key: def.frames[0], duration: 1400 }, { key: def.frames[1], duration: 1600 }],
