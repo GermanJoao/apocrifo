@@ -230,6 +230,20 @@ class Reader {
     if (r) r();
   }
 
+  /** Rola a folha com o teclado. Devolve true se a tecla era de rolagem. */
+  scrollKey(e) {
+    const s = this.sheet;
+    const step = s.clientHeight * 0.15;
+    const page = s.clientHeight * 0.85;
+    const amount = {
+      ArrowDown: step, KeyS: step, ArrowUp: -step, KeyW: -step,
+      PageDown: page, PageUp: -page, End: s.scrollHeight, Home: -s.scrollHeight,
+    }[e.code];
+    if (amount === undefined) return false;
+    s.scrollBy({ top: amount, behavior: e.repeat ? 'auto' : 'smooth' });
+    return true;
+  }
+
   onKey(e) {
     if (['ArrowRight', 'KeyD'].includes(e.code)) this.turn(1);
     else if (['ArrowLeft', 'KeyA'].includes(e.code)) this.turn(-1);
@@ -288,6 +302,8 @@ export class UI {
   }
 
   _onKey(e) {
+    // rolar o documento aceita tecla segurada (repetição)
+    if (this.reader.active && !this.struggleState && this.reader.scrollKey(e)) { e.preventDefault(); return; }
     if (e.repeat) return;
     this.audio?.unlock();
 

@@ -28,7 +28,7 @@ export const DOCS = {
     style: 'photo',
     pages: [{
       img: `${D}photo_family.png`,
-      html: '<p>Uma foto da família no sofá da sala. Na ponta, alguém colou um quarto integrante: um corpo recortado de revista, de casaco roxo.</p><p>O rosto é o meu. Da minha carteirinha da escola.</p>',
+      html: '<p>A família no sofá da sala. Na ponta colaram mais uma pessoa: um corpo recortado de revista, de casaco roxo.</p><p>O rosto é o meu. Recortaram da minha carteirinha da escola.</p>',
     }],
   },
   photo_vigil: {
@@ -44,7 +44,7 @@ export const DOCS = {
     style: 'photo',
     pages: [{
       img: `${D}shrine_photo.png`,
-      html: '<p>São dezenas de fotos. Todas minhas. Todas de longe. No ponto de ônibus, na saída da escola, na janela do meu quarto — <em>do meu quarto de verdade</em>.</p><p>Um fio vermelho liga uma à outra, como se formassem um caminho.</p>',
+      html: '<p>Tem foto minha pra todo lado, todas tiradas de longe.</p><p>Uma linha vermelha liga uma foto na outra.</p>',
     }],
   },
   clara_diary: {
@@ -53,7 +53,7 @@ export const DOCS = {
     pages: [
       { html: '<p>14 de junho</p><p>Vi ele de novo no ponto. Casaco roxo, fone sem música (eu sei porque cheguei perto). Ele não olha pra ninguém. Eu gosto disso. Ninguém olha pra mim também.</p>' },
       { html: '<p>2 de agosto</p><p>Contei pro papai. Achei que ele ia brigar.</p><p>Ele ficou muito quieto. Depois foi buscar o caderno dele e me perguntou a data de aniversário do Arthur.</p><p>Eu sabia, claro.</p>' },
-      { html: '<p>3 de agosto</p><p>Papai e mamãe conversaram a noite toda. Mamãe chorou, mas de felicidade. Me abraçou e disse: “você encontrou. você encontrou, filha.”</p><p>Eu não sei o que eu encontrei. Eu só gosto dele.</p>' },
+      { html: '<p>3 de agosto</p><p>Papai e mamãe conversaram a noite toda. Mamãe chorou. Acho que de felicidade. Me abraçou e disse: “você encontrou. você encontrou, filha.”</p><p>Eu não sei o que eu encontrei. Eu só gosto dele.</p>' },
       { html: '<p>(sem data)</p><p>Ele chegou!!! Tá dormindo no quarto de hóspedes. Papai diz que ele é especial por outro motivo, mas eu não ligo pro motivo do papai. Ele é especial pra mim.</p><p>Mamãe disse pra eu não me apegar muito.</p><p>Por quê?</p>' },
     ],
   },
@@ -70,7 +70,7 @@ export const DOCS = {
       html: '<p class="small center">Emil Doepler, “Depois do Ragnarök” (c. 1905)</p>'
         + '<p class="small">(marcador de fita na profecia da vidente)</p>'
         + '<p>Irmãos lutarão entre si e serão a morte um do outro… o sol escurece, a terra afunda no mar, as estrelas brilhantes caem do céu.</p>'
-        + '<p class="note">Eles sabiam que tudo termina. Escreveram o fim com tanto cuidado.<br>Ninguém perguntou o que nasce no buraco que fica.</p>',
+        + '<p class="note">escreveram com tanto cuidado</p>',
     }],
   },
   book_kojiki: {
@@ -80,7 +80,7 @@ export const DOCS = {
       img: `${D}livros/kojiki_kobayashi.jpg`,
       html: '<p class="small center">Kobayashi Eitaku, “Izanami e Izanagi” (década de 1880)</p>'
         + '<p>E ao dar à luz o deus do fogo, Kagutsuchi, Izanami teve as entranhas queimadas, adoeceu e partiu para a Terra de Yomi.</p>'
-        + '<p class="note">Todo nascimento de deus queima alguém.<br>Escolher com cuidado quem segura a vela.</p>',
+        + '<p class="note">todo deus que nasce queima alguém.<br>(já sabemos.)</p>',
     }],
   },
   book_shanhaijing: {
@@ -90,7 +90,7 @@ export const DOCS = {
       img: `${D}livros/shanhaijing_nuwa.jpg`,
       html: '<p class="small center">Nüwa, ilustração do Clássico das Montanhas e dos Mares</p>'
         + '<p>Um bestiário antigo. Montanha por montanha, rio por rio, os viajantes anotaram cada criatura: quantas cabeças, quantos olhos, que som fazem, se trazem enchente ou seca.</p>'
-        + '<p class="note">Catalogaram tudo que existe.<br>Procurei três vezes. Ele não está aqui.<br>Claro que não. Ele ainda não existe.</p>',
+        + '<p class="note">procurei muito mas não achei nada<br>óbvio. ainda não existe.</p>',
     }],
   },
   book_rigveda: {
@@ -101,7 +101,7 @@ export const DOCS = {
       html: '<p class="small center">Manuscrito do Rigveda (séc. XIX)</p>'
         + '<p>Então não havia o ser nem o não-ser… Quem sabe de verdade? Quem poderia dizer de onde veio, de onde surgiu esta criação?</p>'
         + '<p>Talvez nem aquele que a vigia do mais alto céu saiba.</p>'
-        + '<p class="note">Nós saberemos.<br>Nós vamos estar na sala quando acontecer.</p>',
+        + '<p class="note">nós vamos saber.<br>nós vamos estar lá.</p>',
     }],
   },
   notebook: {
@@ -111,17 +111,17 @@ export const DOCS = {
       { img: `${D}notebook_cover.png`, html: '<p class="center">para quem esperar depois de nós</p>' },
       {
         img: `${D}notebook_rings.png`,
-        html: '<p>Toda casa do céu tem o seu fim escrito. Os do Norte escreveram o deles — lobo, fogo, mar. Os do Leste escreveram outros.</p><p>Mas as casas estão rachando. E na rachadura não mora ninguém.</p><p>Ainda.</p>',
+        html: '<p>Cada povo tem os seus deuses, e cada um já tem o seu fim escrito.</p><p>Estão todos rachando. Dá pra ver, se você lê com atenção. E nas rachaduras não tem deus nenhum.</p>',
       },
       {
-        html: '<p><strong>Adão</strong> não tem mãe no céu. Não tem panteão, não tem montanha, não tem árvore.</p><p>Por isso precisa de uma casa aqui embaixo.</p><p>Nós somos a casa.</p><p class="small">1ª vigília — nada.<br>2ª vigília — nada.<br>Faltava alguma coisa. Faltava alguém.</p>',
+        html: '<p><strong>Adão</strong> não tem lar, não tem nada. Ele precisa de uma casa aqui embaixo.</p><p class="small">1ª vigília: não veio.<br>2ª vigília: não veio.<br>Está faltando alguma coisa.</p>',
       },
       {
-        html: '<p>C. encontrou o menino.</p><p>Ela acha que é amor. Deixe que ache. Amor também serve — talvez sirva melhor.</p><p>Ele não deve ter medo. O medo azeda.</p><p>Quartos limpos, comida quente, lençóis brancos. Nada de espelhos.</p>',
+        html: '<p>A C. achou o menino. Ela acha que está apaixonada. Melhor assim, ajuda.</p><p>Ele não pode ficar com medo. O medo azeda.</p><p>Quarto limpo e arrumado. Tirar o espelho.</p>',
       },
       {
         img: `${D}notebook_house.png`,
-        html: '<p>A sala de baixo está quase pronta.</p><p>Quando o relógio parar de vez, será a noite.</p>',
+        html: '<p>A sala de baixo está quase pronta.</p><p>Quando o relógio parar, é a noite.</p>',
       },
       {
         html: '<div class="degrade"><span>Adão vai nos agradecer.</span><span>Adão vai nos agradecer.</span><span>Adão vai nos agradecer.</span><span>Adão vai nos agradecer.</span><span>Adão vai nos agradecer.</span><span>Adão vai nos agradecer.</span></div>'
@@ -155,15 +155,15 @@ export const EVENTS = {
     if (ctx.state.flag('fase1')) return EVENTS.introBasement(ctx);
     ctx.state.set('intro_done');
     await ctx.wait(600);
-    await ctx.say('narr', 'Acordei numa cama. Uma cama de verdade, com lençóis que cheiram a amaciante.');
-    await ctx.say('pensa:worried', 'Meus pulsos estão em carne viva. Isso não foi uma queda.');
+    await ctx.say('narr', 'Cheiro de amaciante.');
+    await ctx.say('pensa:worried', 'Meus pulsos tão em carne viva. Ninguém fica assim caindo.');
     const why = {
-      mae: 'Ela disse que eu caí da escada. Que eu tive febre. Ela acredita nisso? Ou quer que eu acredite?',
+      mae: 'Ela falou que eu caí da escada, tão calma que eu quase acreditei.',
       clara: 'A Clara jura que ficou do meu lado a noite toda. Que foi tudo um pesadelo.',
-      pai: 'Ainda sinto a mão dele no meu braço.',
+      pai: 'Meu braço ainda tá doendo.',
     }[ctx.state.flags.pego_por];
     if (why) await ctx.say('pensa', why);
-    await ctx.say('pensa:worried', 'E agora a porta está trancada por fora.');
+    await ctx.say('pensa:worried', 'A porta tá trancada. Por fora.');
     ctx.hint(true);
   },
 
@@ -182,13 +182,13 @@ export const EVENTS = {
     ctx.facePlayerTo(1440);
     await ctx.walkNpc('clara', Math.min(1330, ctx.playerX() + 170), 560);
     await lines(ctx, [
-      ['clara', 'Bom dia, Arthur! Quer dizer… boa noite? Aqui dentro é difícil saber, né?'],
+      ['clara', 'Oi! Bom dia. Ou boa noite, sei lá, aqui dentro eu perco a noção.'],
       ...({
         mae: [['clara', 'A mamãe disse que você caiu da escada. Tá doendo?']],
         clara: [['clara', 'Você me deu um susto ontem. Mas tudo bem, eu já te perdoei.']],
-        pai: [['clara', 'O papai disse que você tava confuso ontem. Ele ficou bravo… mas passa. Sempre passa.']],
+        pai: [['clara', 'O papai disse que você teve um probleminha ontem. Ele ficou bravo, mas depois ele esquece. Ele esquece tudo.']],
       }[ctx.state.flags.pego_por] || []),
-      ['arthur:worried', 'Clara. Me deixa ir embora.'],
+      ['arthur:worried', 'Clara, por favor. Me deixa ir embora.'],
       ['clara', 'Você sempre começa com isso. Tudo bem, eu não fico chateada.'],
       ['clara', 'A mamãe disse que hoje você já pode andar pela casa. Só pela casa.'],
       ['clara', 'As portas de fora ficam trancadas. Mas não é por mal. É pra nada lá de fora pegar você antes da hora.'],
@@ -211,7 +211,7 @@ export const EVENTS = {
       ['mae', 'Achou alguma coisa, querido?'],
       ['arthur:worried', '…Não. Só tava olhando.'],
       ['mae', 'Pode olhar à vontade. Esta casa é sua.'],
-      ['mae:open', 'Querido! Vem me ajudar com a mesa!'],
+      ['mae:open', 'Amor? …Você pode vir me ajudar com a mesa?'],
       ['voz', 'Já vou.'],
     ]);
     ctx.sfx('door_open');
@@ -219,14 +219,14 @@ export const EVENTS = {
     await ctx.walkNpc('pai', 300, 640, 130);
     ctx.state.set('pai_moved');
     await ctx.say('pai', 'Arthur.');
-    await ctx.say('pensa', 'Ele saiu da sala. A estante está sozinha agora.');
+    await ctx.say('pensa', 'Ele saiu de lá. Ninguém de olho na estante.');
     ctx.save();
   },
 
   /** Final da demo, depois de ler o caderno. */
   async finale(ctx) {
     ctx.state.set('ending');
-    await ctx.say('pensa:worried', 'Isso nunca foi sobre a Clara.');
+    await ctx.say('pensa:worried', 'O que tá acontecendo aqui?');
     ctx.sfx('sting');
     await ctx.flicker(4);
     ctx.spawnNpc('clara', 'clara', ctx.playerX() - 220, 560, 1);
@@ -242,7 +242,7 @@ export const EVENTS = {
       ['clara', 'Eles prometeram.'],
     ]);
     ctx.sfx('heartbeat');
-    await ctx.say('voz', 'O jantar está na mesa!');
+    await ctx.say('voz', 'O jantar tá pronto.');
     await ctx.ending([
       'O jantar foi servido às nove.',
       'Havia cinco pratos.',
@@ -259,25 +259,22 @@ export const INTERACTIONS = {
   // ----------------------------------------------------- quarto de hóspedes
   async gr_window(ctx) {
     await ctx.say('pensa', byTimes(ctx, 'gr_window', [
-      'Pregaram tábuas por dentro e por fora. Pelas frestas, só chuva e uma árvore torta.',
-      'Tentei soltar uma tábua no segundo dia. Os pregos são novos. Longos demais.',
+      'Tábuas pregadas. Ainda parece estar chovendo.',
+      'Já tentei arrancar uma. Os pregos são muito novos.',
     ]));
   },
   async gr_nightstand(ctx) {
-    await ctx.say('pensa', byTimes(ctx, 'gr_nightstand', [
-      'Um copo d’água e dois comprimidos brancos. Toda noite. Eu parei de tomar há dois dias.',
-      'Ainda não perceberam. Eu acho.',
-    ]));
+    await ctx.say('pensa', 'Um copo d’água e dois comprimidos.');
   },
   async gr_mirror(ctx) {
     ctx.state.touch('gr_mirror');
-    await ctx.say('pensa', 'Tinha um espelho aqui. A marca na parede ainda está mais clara que o resto.');
+    await ctx.say('pensa', 'Tinha um espelho aqui. Ainda dá pra ver a marca e o furo do prego.');
     await ctx.say('pensa:worried', 'Por que alguém tira o espelho de um quarto?');
   },
   async gr_bed(ctx) {
     await ctx.say('pensa', byTimes(ctx, 'gr_bed', [
-      'Os lençóis cheiram a amaciante. Alguém troca tudo enquanto eu durmo.',
-      'Não quero deitar de novo. Toda vez que eu deito, acordo mais tarde do que deveria.',
+      'Trocaram o lençol de novo. Eu não vi ninguém entrar.',
+      'Não quero deitar. Toda vez que eu deito eu apago.',
     ]));
   },
   async gr_drawings(ctx) {
@@ -288,21 +285,21 @@ export const INTERACTIONS = {
   },
   async gr_wardrobe(ctx) {
     await ctx.say('pensa', byTimes(ctx, 'gr_wardrobe', [
-      'Roupas do meu tamanho. Todas novas, nenhuma etiqueta. Prepararam isso muito antes de eu chegar.',
-      'Meu casaco estava pendurado aqui quando acordei no primeiro dia. Pelo menos isso ainda é meu.',
+      'Roupas do meu tamanho. Todas novas.',
+      'Lavaram meu casaco. Como ousam.',
     ]));
   },
   async gr_chair(ctx) {
     ctx.state.touch('gr_chair');
-    await ctx.say('pensa', 'Roupas dobradas com cuidado demais. Tem um bilhete em cima.');
-    await ctx.say('narr', '“Para o jantar especial. Use a camisa clara. Com carinho, M.”');
+    await ctx.say('pensa', 'Roupas dobradas em cima da cadeira, com um bilhete.');
+    await ctx.say('narr', '“Para o jantar. Use a Branca de algodão. Com carinho, M.”');
   },
   async gr_door(ctx) {
     if (ctx.state.flag('door_unlocked')) return ctx.useDoor();
     ctx.state.touch('gr_door');
     ctx.sfx('door_locked');
     if (ctx.state.countSeen('gr_') >= 4) return EVENTS.claraVisit(ctx);
-    await ctx.say('pensa', 'Trancada por fora. Do outro lado, a casa parece respirar.');
+    await ctx.say('pensa', 'Trancada por fora. De vez em quando alguém passa no corredor e para na frente da porta.');
   },
 
   // ------------------------------------------------------------- corredor
@@ -319,33 +316,33 @@ export const INTERACTIONS = {
   },
   async hw_sampler(ctx) {
     await ctx.say('pensa', byTimes(ctx, 'hw_sampler', [
-      'Bordado à mão: “QUE ELE ENCONTRE A CASA PRONTA.” O “Ele” com letra maiúscula.',
-      'Pontos miúdos, perfeitos. Alguém passou meses nisso.',
+      'Um bordado: “Que Ele encontre a casa pronta.” Com E maiúsculo.',
+      'Os pontos são perfeitos, menos os do final, parece que a mão começou a tremer.',
     ]));
   },
   async hw_clock(ctx) {
     ctx.state.touch('hw_clock');
-    await ctx.say('pensa', 'O relógio está parado. Tem três ponteiros — o terceiro é vermelho e não aponta pra hora nenhuma.');
-    await ctx.say('pensa:worried', 'Mesmo parado, eu continuo ouvindo o tique-taque.');
+    await ctx.say('pensa', 'Está parado. Tem um terceiro ponteiro, vermelho, que não aponta pra número nenhum.');
+    await ctx.say('pensa:worried', 'Eu ainda escuto o tique-taque, acho que tô perdendo a cabeça.');
   },
   async hw_door_bath(ctx) {
     ctx.sfx('door_locked');
     await ctx.say('pensa', byTimes(ctx, 'hw_door_bath', [
-      'Trancada. Lá dentro uma torneira pinga. Contei até cem. O ritmo não muda.',
-      'Ninguém entrou nem saiu desse banheiro desde que eu cheguei.',
+      'Trancada. Tem uma torneira pingando lá dentro.',
+      'Nunca vi ninguém entrar aí.',
     ]));
   },
   async hw_phone(ctx) {
     ctx.state.touch('hw_phone');
-    await ctx.say('pensa', 'Sem linha. O fio foi cortado com cuidado…');
-    await ctx.say('pensa:worried', '…e depois alguém amarrou um lacinho vermelho na ponta.');
+    await ctx.say('pensa', 'Sem linha. Cortaram o fio…');
+    await ctx.say('pensa:worried', '…e deram um lacinho vermelho na ponta. Que idiota.');
   },
 
   // ------------------------------------------------------ quarto da Clara
   async cr_bed(ctx) {
     ctx.state.touch('cr_bed');
-    await ctx.say('pensa', 'Bichos de pelúcia. Um coelho foi remendado com um retalho roxo.');
-    await ctx.say('pensa:worried', 'Falta um pedaço no meu capuz. Do mesmo tamanho.');
+    await ctx.say('pensa', 'Bichos de pelúcia. Um coelho tem um remendo roxo na barriga.');
+    await ctx.say('pensa:worried', 'É do meu capuz. Essa maluca cortou um pedaço do meu capuz lindo.');
     if (ctx.npc('clara')) await ctx.say('clara', 'Ele se chama Arthurzinho. Ele dorme comigo.');
   },
   async cr_window(ctx) {
@@ -356,21 +353,21 @@ export const INTERACTIONS = {
     const first = ctx.state.touch('cr_shrine') === 1;
     await ctx.read('shrine_photo');
     if (first) {
-      await ctx.say('pensa:worried', 'Ela me seguiu. Por meses.');
+      await ctx.say('pensa:worried', 'Ela me seguiu. Papo de meses.');
       if (ctx.npc('clara')) await ctx.say('clara', 'Essa do ponto é a minha preferida. Você parecia tão cansado. Deu vontade de cuidar de você.');
-      await ctx.say('pensa', 'Embaixo do mural, velas acesas e uma mecha de cabelo amarrada com fita. Etiqueta: “A.”');
+      await ctx.say('pensa', 'Embaixo tem umas velas e uma mecha de cabelo presa com fita. Escrito “A.”');
       await ctx.say('pensa:worried', 'Quando foi que ela cortou meu cabelo?');
     }
   },
   async cr_dollhouse(ctx) {
     ctx.state.touch('cr_dollhouse');
-    await ctx.say('pensa', 'Uma casa de bonecas igual a esta casa. No quarto de hóspedes, um bonequinho de capuz roxo.');
-    await ctx.say('pensa', 'Embaixo, na mesinha, alguém pintou mais um cômodo. Todo vermelho. Tem uma boneca deitada no meio, cercada de risquinhos.');
-    await ctx.say('pensa:worried', 'Esta casa não tem porão. …Tem?');
+    await ctx.say('pensa', 'Uma casa de bonecas. No quarto de hóspedes tem uma versão muito mal feita de mim.');
+    await ctx.say('pensa', 'Na parte de baixo pintaram mais um cômodo, todo de vermelho.');
+    await ctx.say('pensa:worried', 'Fica embaixo do porão.');
   },
   async cr_poster(ctx) {
     ctx.state.touch('cr_poster');
-    await ctx.say('pensa', '“MARIPOSA — turnê do silêncio.” Nunca ouvi falar dessa banda. A presilha da Clara tem o mesmo desenho.');
+    await ctx.say('pensa', '“Mariposa”. Nunca ouvi falar. Essas bandas do underground.');
   },
   async cr_desk(ctx) {
     const n = ctx.state.touch('cr_desk');
@@ -383,7 +380,7 @@ export const INTERACTIONS = {
   async talk_clara(ctx) {
     const n = ctx.state.touch('talk_clara');
     const talks = [
-      [['clara', 'Você veio! Pode sentar, se quiser. Não repara na bagunça.'], ['arthur:worried', 'Clara, por que eu?'], ['clara', 'Porque você nunca olhava pra ninguém. Então quando você olhasse, ia ser pra mim.']],
+      [['clara', 'Você veio! Pode sentar, se quiser. Não repara na bagunça.'], ['arthur:worried', 'Clara, por que eu?'], ['clara', 'Porque você nunca olhava pra ninguém. Eu queria que quando olhasse… fosse pra mim.']],
       [['clara', 'Sabia que você morde a manga do casaco quando fica nervoso? Eu acho fofo.']],
       [['clara', 'O papai diz que você é especial por outro motivo. Mas eu não ligo pro motivo dele.'], ['arthur:worried', 'Que motivo?'], ['clara:stare', 'Ele não me conta tudo. Diz que eu ia ficar triste.']],
       [['clara:stare', 'Às vezes eu escuto cantarem lá embaixo, de madrugada. A mamãe diz que é o encanamento.']],
@@ -396,37 +393,37 @@ export const INTERACTIONS = {
   async lr_tv(ctx) {
     ctx.sfx('static');
     await ctx.say('pensa', byTimes(ctx, 'lr_tv', [
-      'Só chuvisco. Por um instante achei que via esta sala na tela. Esta mesma sala, com uma pessoa a mais no sofá.',
+      'Só chuvisco. Por um segundo achei ver alguém no reflexo.',
       'Chuvisco. Só chuvisco.',
     ]));
   },
   async lr_sofa(ctx) {
     ctx.state.touch('lr_sofa');
-    await ctx.say('pensa', 'Afundado no meio, como se alguém muito pesado sentasse sempre no mesmo lugar. Cheira a cera de vela.');
+    await ctx.say('pensa', 'O meio do sofá tá afundado, como se alguém pesado sentasse sempre ali.');
   },
   async lr_table(ctx) {
     ctx.state.touch('lr_table');
-    await ctx.say('pensa', 'Chá frio. Um livro de nomes de bebê. Só uma página está marcada: a da letra A.');
+    await ctx.say('pensa', 'Chá frio e um livro de nomes para bebês.');
   },
   async lr_portrait(ctx) {
     ctx.state.touch('lr_portrait');
-    await ctx.say('pensa', 'Um retrato a óleo da família. No meio deles, uma cadeira vazia — pintada com mais luz do que todo o resto.');
+    await ctx.say('pensa', 'Um quadro da família. No meio tem uma cadeira vazia iluminada.');
   },
   async lr_window(ctx) {
     ctx.state.touch('lr_window');
-    await ctx.say('pensa', 'Atrás das cortinas pesadas, a janela foi fechada com tijolos. O reboco ainda está úmido.');
+    await ctx.say('pensa', 'Atrás da cortina, a janela foi fechada com tijolos.');
   },
   async lr_front_door(ctx) {
     ctx.sfx('door_locked');
     await ctx.say('pensa', byTimes(ctx, 'lr_front_door', [
-      'Três fechaduras e uma corrente. Todas trancadas por dentro, com chaves que não estão aqui.',
-      'Eu gritei no primeiro dia. Bati até machucar as mãos. Ninguém veio.',
+      'Três fechaduras e uma corrente.',
+      'No primeiro dia eu bati nessa porta até minha mão sangrar.',
       'Ninguém nunca vem.',
     ]));
   },
   async lr_bookshelf(ctx) {
     if (ctx.state.touch('lr_bookshelf') === 1) {
-      await ctx.say('pensa', 'A estante do pai. Mitologia nórdica, japonesa, chinesa, indiana… Cheia de anotações nas margens.');
+      await ctx.say('pensa', 'A estante do pai. Mitologia nórdica, japonesa, chinesa, indiana. Todas com anotações e rabiscos.');
     }
     let done = false;
     while (!done) {
@@ -442,7 +439,7 @@ export const INTERACTIONS = {
         ctx.state.touch(`book_${i}`);
         if ([0, 1, 2, 3].every((k) => ctx.state.times(`book_${k}`) > 0) && !ctx.state.flag('books_all')) {
           ctx.state.set('books_all');
-          await ctx.say('pensa:worried', 'Ele lê o fim do mundo de todo mundo como quem estuda pra uma prova.');
+          await ctx.say('pensa:worried', 'Ele sublinhou o fim do mundo de cada um. Parece até que tá estudando.');
         }
       }
     }
@@ -450,8 +447,8 @@ export const INTERACTIONS = {
   async lr_drawer(ctx) {
     if (!ctx.state.has('key')) {
       ctx.sfx('door_locked');
-      await ctx.say('pensa', 'Uma gaveta embaixo da estante, trancada. A fechadura é pequena, de latão.');
-      if (ctx.npc('pai')) await ctx.say('pai:stare', 'A gaveta não, Arthur. Ainda não é a hora.');
+      await ctx.say('pensa', 'Uma gaveta embaixo da estante. Trancada com um cadeado pequeno.');
+      if (ctx.npc('pai')) await ctx.say('pai:stare', 'A gaveta não, Arthur.');
       return;
     }
     if (ctx.npc('pai')) {
@@ -460,7 +457,7 @@ export const INTERACTIONS = {
     }
     ctx.sfx('unlock');
     await ctx.wait(500);
-    await ctx.say('pensa', 'A chavinha serviu. Lá dentro, embrulhado num pano branco, um caderno costurado à mão.');
+    await ctx.say('pensa', 'A chavinha serviu. Um caderno costurado à mão enrolado num pano branco.');
     ctx.state.set('notebook_found');
     await ctx.read('notebook');
     await EVENTS.finale(ctx);
@@ -470,17 +467,16 @@ export const INTERACTIONS = {
     const talks = [
       [
         ...(ctx.state.flags.pego_por === 'pai'
-          ? [['pai:stare', 'Sobre ontem à noite. Você estava fora de si. Vamos fingir que não aconteceu. Para o seu bem.']]
-          : [['pai', 'Soube que você andou sonâmbulo. Acontece com quem dorme em casa estranha.']]),
-        ['pai', 'Ah. Arthur. Sente-se, se quiser. A casa é sua.'],
+          ? [['pai:stare', 'Sobre ontem à noite. Não aconteceu nada. Certo?']]
+          : [['pai', 'Nathália disse que você andou sonâmbulo.']]),
+        ['pai', 'Pode sentar.'],
         ['arthur:worried', 'Vocês não podem me manter aqui.'],
-        ['pai', 'Nós não estamos mantendo você. Estamos *guardando* você. Há uma diferença, e um dia você vai entendê-la.'],
-        ['pai', 'Você gosta de ler? Os antigos sabiam muita coisa. Os nórdicos escreveram o fim do mundo deles com uma precisão comovente.'],
-        ['pai:stare', 'Mas nenhum deles se perguntou o que nasce depois.'],
+        ['pai', 'Você está fora de si.'],
+        ['pai', 'Tenho muitos livros. Ajudam a passar o tempo.'],
         ['pai', 'Fique à vontade com a minha estante. Só não mexa na gaveta.'],
       ],
-      [['pai', 'A Clara gosta muito de você. Seja gentil com ela. Ela não sabe de tudo.']],
-      [['pai', 'Está ouvindo a chuva? Começou no dia em que você chegou. Não acho que seja coincidência.']],
+      [['pai', 'A Clara gosta de você.'], ['pai', '…'], ['pai', 'Não sei o que pensar sobre.']],
+      [['pai', 'Tá chovendo desde que você chegou.']],
       [['pai', 'Leia o que quiser, filho.'], ['arthur:worried', 'Eu não sou seu filho.'], ['pai:stare', 'Não. Não é.']],
     ];
     await lines(ctx, talks[Math.min(n, talks.length) - 1]);
@@ -501,58 +497,57 @@ export const INTERACTIONS = {
   },
   async kt_stove(ctx) {
     await ctx.say('pensa', byTimes(ctx, 'kt_stove', [
-      'Uma panela enorme fervendo. Cheira bem. Isso é o pior: cheira muito bem.',
-      'Ela mexe a panela sempre no mesmo sentido. Nunca ao contrário.',
+      'Uma panela enorme no fogo. Tá cheirando bem, e eu tô com fome. Odeio isso.',
+      'A colher tá parada dentro da panela.',
     ]));
   },
   async kt_table(ctx) {
     await ctx.say('pensa', byTimes(ctx, 'kt_table', [
-      'A mesa está posta para cinco. Velas brancas no meio.',
-      'Somos quatro nesta casa. Contei de novo. Quatro.',
+      'Mesa posta pra cinco.',
+      'Tive que recontar pra garantir. Contando comigo estamos em quatro.',
     ]));
   },
   async kt_jars(ctx) {
     ctx.state.touch('kt_jars');
-    await ctx.say('pensa', 'Arruda. Mirra. Sal grosso — muito sal grosso. O último pote não tem etiqueta.');
-    await ctx.say('pensa:worried', 'São cabelos. Castanho-claros. São os meus.');
+    await ctx.say('pensa', 'Arruda, mirra e muito sal grosso. O último pote não tem nome.');
+    await ctx.say('pensa:worried', 'Meu Deus. É meu cabelo dentro.');
   },
   async kt_calendar(ctx) {
     ctx.state.touch('kt_calendar');
     await ctx.read('calendar');
-    await ctx.say('pensa:worried', 'Os riscos começam no dia em que me trouxeram. Faltam quatro dias para o círculo.');
+    await ctx.say('pensa:worried', 'Começaram a riscar no dia que me trouxeram. Faltam quatro dias.');
   },
   async kt_fridge(ctx) {
     ctx.state.touch('kt_fridge');
-    await ctx.say('pensa', 'Desenhos da Clara presos com ímãs. E uma lista de compras:');
-    await ctx.say('narr', '“leite, ovos, sal grosso (MUITO), velas brancas (40), lençóis novos, fita vermelha, mel.”');
+    await ctx.say('pensa', 'Desenhos da Clara presos com ímã.');
   },
   async kt_basement(ctx) {
     ctx.sfx('door_locked');
     const n = ctx.state.touch('kt_basement');
     if (n === 1) {
       await ctx.say('pensa', 'Uma corrente e um cadeado. Por baixo da porta sai uma luz avermelhada e um ar quente.');
-      await ctx.say('pensa:worried', 'Lá embaixo tem um zumbido grave. Parece um coro cantando de boca fechada.');
+      await ctx.say('pensa:worried', 'Aquele zumbido insuportável. Parece gente cantando de boca fechada.');
       if (ctx.npc('mae')) await ctx.say('mae:open', 'Aí não, querido. Lá embaixo ainda estamos arrumando.');
     } else {
-      await ctx.say('pensa:worried', 'O zumbido para quando eu encosto o ouvido na porta. Como se alguém lá embaixo também estivesse escutando.');
+      await ctx.say('pensa:worried', 'Quando eu encosto o ouvido, o zumbido para. Como se soubessem que eu tô aqui.');
     }
   },
   async talk_mae(ctx) {
     const n = ctx.state.touch('talk_mae');
     const talks = [
       [
-        ['mae', 'Arthur, querido! Melhor da febre? Você nos deu um susto ontem à noite.'],
+        ['mae', 'Ah… você levantou. Melhor da febre?'],
         ['arthur:worried', 'Vocês me amarraram no porão.'],
-        ['mae', 'Ai, de novo isso. Querido, você caiu da escada. Eu estava lá. Você está lembrando errado, e tudo bem, a cabeça faz isso.'],
-        ['mae', 'Já está com fome? O cozido demora mais um pouquinho.'],
+        ['mae', 'Você caiu da escada, querido. Eu tava lá. A cabeça inventa coisas quando precisa. Eu sei como é.'],
+        ['mae', 'Tá com fome? Aqui ainda vai demorar.'],
         ['arthur:worried', 'Eu não sou seu filho.'],
-        ['mae', 'Ninguém é filho de ninguém de verdade, sabia? A gente escolhe. A gente arruma a casa e espera.'],
+        ['mae', 'Eu sei, querido. Eu sei que não é.'],
         ['mae', 'Pode pegar o que quiser na cozinha. Esta casa é sua.'],
-        ['mae:open', 'Só não desça. A porta do porão fica fechada.'],
+        ['mae:open', 'Só não desce lá embaixo, tá? Por favor.'],
       ],
       [['mae', 'Você precisa comer mais, querido. Vai precisar de forças.']],
-      [['mae', 'A Clara é uma boa menina. Um pouco intensa. Puxou o pai.']],
-      [['mae:open', 'Faltam poucos dias. Eu estou tão feliz que você está aqui.']],
+      [['mae', 'A Clara sempre quis um irmão.'], ['mae', '…Desculpa. Não sei por que eu falei isso.'], ['pensa', 'Ela deixa cair uma lágrima.']],
+      [['mae:open', 'Faltam poucos dias.'], ['mae', 'Tô feliz que você tá aqui.']],
     ];
     await lines(ctx, talks[Math.min(n, talks.length) - 1]);
   },
@@ -563,12 +558,12 @@ export const INTERACTIONS = {
 // ===========================================================================
 const QUEM_PEGOU = {
   mae: [
-    ['mae', 'Arthur? Querido… o que você está fazendo de pé a essa hora?'],
+    ['mae', 'Arthur? …por que você tá acordado?'],
     ['arthur:worried', 'Vocês me amarraram. Num porão.'],
-    ['mae', 'Amarraram? Ai, meu amor. Você caiu da escada do porão. Bateu a cabeça. Eu passei a noite inteira do seu lado.'],
-    ['mae:open', 'Olha esses pulsos. Você se debateu tanto com a febre… Eu tive que segurar você.'],
+    ['mae', 'Ninguém te amarrou, meu amor. Você caiu da escada do porão. Bateu a cabeça.'],
+    ['mae:open', 'Seus pulsos tão assim porque eu tive que te segurar. Você se debatia muito.'],
     ['arthur:worried', 'Eu sei o que aconteceu.'],
-    ['mae', 'Sabe? Então por que está tremendo? Shhh. Ninguém está bravo com você. Vamos pra cama. Pra *sua* cama.'],
+    ['mae', 'Shhh. Ninguém tá bravo com você. Vem. Vamos pra *sua* cama.'],
   ],
   clara: [
     ['clara:stare', '…Arthur?'],
@@ -581,10 +576,10 @@ const QUEM_PEGOU = {
   pai: [
     ['pai', 'Solta a porta.'],
     ['arthur:worried', 'Me deixa sair. Eu não conto pra ninguém, eu juro—'],
-    ['pai:stare', 'Solta. A porta. Arthur.'],
-    ['narr', 'Ele aperta meu braço até eu sentir o osso.'],
-    ['pai', 'Você está com febre. Está confuso. Ninguém trancou você em lugar nenhum.'],
-    ['pai:stare', 'E se você acordar a minha filha de novo, eu vou ser muito menos gentil.'],
+    ['pai:stare', 'Solta.'],
+    ['narr', 'Ele agarra meu braço muito forte, parecia querer arrancar.'],
+    ['pai', 'Você está com febre. Ninguém trancou você em lugar nenhum.'],
+    ['pai:stare', 'Agora volta pra cama.'],
   ],
 };
 
@@ -595,7 +590,7 @@ Object.assign(EVENTS, {
   async introBasement(ctx) {
     await ctx.wait(900);
     await ctx.say('narr', 'Escuro. Cheiro de mofo e de cera derretida.');
-    await ctx.say('pensa:worried', 'Minhas mãos… estão amarradas atrás da cadeira. Os tornozelos também.');
+    await ctx.say('pensa:worried', 'Não consigo mexer as mãos.');
     await ctx.say('pensa', 'Um porão. A última coisa que eu lembro é o ponto de ônibus. E uma mão no meu ombro.');
     await ctx.say('pensa:worried', 'Preciso sair daqui antes que alguém desça.');
     ctx.toast('Aperte E para forçar as cordas.');
@@ -611,9 +606,9 @@ Object.assign(EVENTS, {
     await lines(ctx, [
       ['mae', 'Shhh. Shhh. Tá tudo bem.'],
       ['arthur:worried', 'Me solta. Por favor.'],
-      ['mae', 'Você está com febre, querido. Fica falando dormindo. Ninguém está te machucando.'],
-      ['narr', 'Ela aperta os nós. Com cuidado. Com muito cuidado.'],
-      ['mae:open', 'Pronto. Assim você não cai da cadeira. Amanhã de manhã você vai se sentir melhor.'],
+      ['mae', 'Você tá com febre, querido. Tá falando dormindo.'],
+      ['narr', 'Ela aperta os nós de novo, com cuidado.'],
+      ['mae:open', 'Pronto. Assim você não cai da cadeira.'],
     ]);
     ctx.state.set('cordas', 0);
     await ctx.walkNpc('mae', 1300, 540, 120);
@@ -656,7 +651,7 @@ Object.assign(INTERACTIONS, {
     ctx.state.set('amarrado', false);
     ctx.state.set('cordas', 100);
     await ctx.freePlayer();
-    await ctx.say('pensa', 'Consegui. Meus pulsos estão em carne viva.');
+    await ctx.say('pensa', 'Soltou. Meus pulsos tão ardendo muito.');
     await ctx.say('pensa:worried', 'Devagar. Se eu fizer barulho, alguém desce. (Shift: andar em silêncio.)');
     ctx.save();
   },
@@ -668,12 +663,12 @@ Object.assign(INTERACTIONS, {
       ctx.toast('Jornal velho');
       return;
     }
-    await ctx.say('pensa', 'Enfeites de Natal. Bolas de vidro embrulhadas uma a uma. Uma família que comemora o Natal.');
+    await ctx.say('pensa', 'Enfeites de Natal embrulhados em jornais velhos.');
   },
   async bs_shelf(ctx) {
     if (!ctx.state.has('arame') && !ctx.state.flag('porao_aberto')) {
-      await ctx.say('pensa', 'Latas de tinta. Uma caixa de ferramentas — vazia. Tiraram tudo que corta.');
-      await ctx.say('pensa', 'Sobrou um cabide de arame.');
+      await ctx.say('pensa', 'Lata de tinta e uma caixa de ferramenta vazia. Tiraram tudo que corta.');
+      await ctx.say('pensa', 'Um cabide de arame.');
       ctx.give('arame');
       ctx.toast('Cabide de arame');
       return;
@@ -682,25 +677,25 @@ Object.assign(INTERACTIONS, {
   },
   async bs_window(ctx) {
     await ctx.say('pensa', byTimes(ctx, 'bs_window', [
-      'Grades. Do lado de fora, grama alta e chuva. Mesmo sem as grades, eu não passaria.',
-      'Gritar daqui? A casa mais próxima… eu nem sei se existe casa mais próxima.',
+      'Tem grade. Tá chovendo muito lá fora e a janela é pequena, nem sem grade eu conseguiria.',
+      'Se eu gritar, quem vai ouvir? As paredes parecem tão grossas que seria inútil.',
     ]));
   },
   async bs_chair(ctx) {
-    await ctx.say('pensa', 'As cordas são novas. Ainda têm o vinco da embalagem. Compraram para isso.');
+    await ctx.say('pensa', 'A corda é nova, parece que acabou de ser comprada.');
   },
   async bs_heater(ctx) {
-    await ctx.say('pensa', 'O aquecedor estala. O porão está quente demais pra uma lâmpada só e esse aquecedor velho.');
+    await ctx.say('pensa', 'O aquecedor tá desligado. Então por que eu tô com tanto calor?');
   },
   async bs_wall(ctx) {
     ctx.state.set('pista_subsolo');
-    await ctx.say('pensa', 'Essa parte da parede é mais nova. Tijolos limpos, sem mofo, assentados com pressa.');
-    await ctx.say('pensa', 'Da grelha no chão sobe um ar quente. E um zumbido grave, constante.');
+    await ctx.say('pensa', 'Essa parte da parede é nova. Parece ter sido feita com pressa.');
+    await ctx.say('pensa', 'Sai ar quente da grelha no chão e um zumbido insuportável.');
     await ctx.say('pensa:worried', 'Tem alguma coisa embaixo deste porão.');
   },
   async bs_mattress(ctx) {
     await ctx.say('pensa', 'Um colchonete, um balde, uma garrafa d’água pela metade.');
-    await ctx.say('pensa:worried', 'Eles planejaram que eu ficasse aqui um bom tempo.');
+    await ctx.say('pensa:worried', 'Um balde. Quero nem pensar quanto tempo eu deveria ficar preso.');
   },
   async bs_stairs(ctx) {
     if (ctx.state.flag('porao_aberto')) { ctx.noise(0.08); return ctx.useDoor(); }
@@ -727,7 +722,7 @@ Object.assign(INTERACTIONS, {
       return;
     }
     ctx.sfx('door_locked');
-    await ctx.say('pensa', 'Subo a escada devagar. A porta está trancada. Pela fechadura dá pra ver: a chave está do outro lado.');
+    await ctx.say('pensa', 'Porta trancada. Pelo buraco da fechadura dá pra ver a chave do outro lado.');
     if (ctx.state.has('jornal')) await ctx.say('pensa', 'O jornal passa por baixo da porta. Agora preciso de algo fino pra empurrar a chave.');
     else if (ctx.state.has('arame')) await ctx.say('pensa', 'Posso empurrar a chave com o arame… mas ela vai cair no chão do outro lado, longe de mim.');
     else await ctx.say('pensa', 'Se eu conseguisse derrubar a chave… e puxar ela pra cá.');
@@ -756,7 +751,7 @@ Object.assign(INTERACTIONS, {
     ctx.sfx('door_locked');
     await ctx.say('pensa', byTimes(ctx, 'kt_basement_f2', [
       'A porta do porão. Agora tem um cadeado novo, ainda brilhando.',
-      'Eu estive lá embaixo. Eu sei que estive. Meus pulsos sabem.',
+      'Eu tava lá embaixo. Eu sei que tava.',
     ]));
     if (ctx.state.flag('pista_subsolo') && ctx.state.times('kt_basement_f2') === 1) {
       await ctx.say('pensa:worried', 'E embaixo do porão, aquele zumbido. Daqui dá pra sentir no chão.');
@@ -798,7 +793,7 @@ Object.assign(INTERACTIONS, {
     if (!ctx.state.flag('fase1')) return ctx.useDoor();
     ctx.sfx('door_locked');
     ctx.noise(0.1);
-    await ctx.say('pensa', 'Trancada. Pela fresta, um quarto arrumado demais. Esperando alguém.');
+    await ctx.say('pensa', 'Trancada. Pela fresta dá pra ver uma cama arrumada.');
   },
 });
 
