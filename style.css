@@ -45,14 +45,27 @@ html, body {
 
 .hidden { display: none !important; }
 
+/* medidor de desempenho (F3 ou ?debug=1) */
+#perf {
+  position: fixed; top: 6px; left: 6px; z-index: 9999;
+  padding: 4px 8px; background: rgba(0,0,0,.75); color: #9f9;
+  font: 12px/1.4 monospace; white-space: pre; pointer-events: none;
+}
+#perf[hidden] { display: none; }
+
+/* modo leve (?leve=1): desliga efeitos decorativos */
+body.leve #grain { display: none; }
+body.leve * { box-shadow: none !important; }
+
 /* granulado de filme */
 #grain {
   position: absolute;
-  inset: -50%;
+  /* sem mix-blend-mode: misturar com o canvas do jogo a cada quadro pesava muito na placa de vídeo */
+  inset: -8%;
   background: url("assets/interface/grain.png");
   background-size: 256px;
-  opacity: .09;
-  mix-blend-mode: overlay;
+  opacity: .05;
+  will-change: transform;
   animation: grain 0.6s steps(4) infinite;
   z-index: 50;
 }
@@ -125,6 +138,7 @@ h1 {
 
 .menu { display: flex; flex-direction: column; align-items: center; gap: .55em; }
 .menu button {
+  will-change: transform; /* cada botão na própria camada: destacar não redesenha a tela */
   font-family: var(--font-body);
   font-size: 1.35em;
   color: var(--bone-dim);
@@ -134,7 +148,7 @@ h1 {
   padding: .15em 1.2em;
   letter-spacing: .06em;
   position: relative;
-  transition: color .2s, letter-spacing .3s;
+  transition: color .2s, transform .3s;
 }
 .menu button::before {
   content: "";
@@ -147,7 +161,7 @@ h1 {
 }
 .menu button:hover, .menu button:focus-visible, .menu button.focused {
   color: var(--bone);
-  letter-spacing: .12em;
+  transform: scale(1.06); /* antes: letter-spacing (recalculava o layout a cada quadro) */
   outline: none;
 }
 .menu button:hover::before, .menu button:focus-visible::before, .menu button.focused::before {
@@ -155,7 +169,7 @@ h1 {
 }
 .menu button:disabled { opacity: .3; cursor: default; }
 
-#pause { background: rgba(5, 3, 8, .82); backdrop-filter: blur(2px); }
+#pause { background: rgba(5, 3, 8, .88); } /* sem blur: pesava muito sem aceleração de vídeo */
 #pause h2 { font-family: var(--font-title); font-weight: normal; font-size: 3cqw; letter-spacing: .2em; margin: 0 0 1em; }
 .volume { font-family: var(--font-body); color: var(--bone-dim); font-size: 1.2em; display: flex; gap: .8em; align-items: center; }
 .volume input { accent-color: var(--blood); width: 12cqw; }
@@ -467,7 +481,8 @@ h1 {
   pointer-events: none;
 }
 .noise-bar { width: 12cqw; height: .5cqw; background: rgba(255,255,255,.08); border: 1px solid rgba(200,190,170,.2); }
-#noise-fill { height: 100%; width: 0; background: #c8b8a0; transition: width .15s linear, background .3s; }
+/* barra animada por transform (não recalcula o layout) */
+#noise-fill { height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: #c8b8a0; transition: transform .15s linear, background .3s; }
 #noise.alto #noise-fill { background: #b02020; }
 #noise.alto { color: #e08a8a; animation: pulse 0.6s ease-in-out infinite; }
 

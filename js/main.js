@@ -22,7 +22,15 @@ ui.setVolumeSlider(settings.volume);
 const state = new GameState();
 
 // ?renderer=canvas força o renderizador Canvas (útil em máquinas sem WebGL)
-const forceCanvas = new URLSearchParams(location.search).get('renderer') === 'canvas';
+// Modo leve (botão na tela inicial, fica salvo): sem efeitos decorativos e limitado a 30 FPS.
+// ?leve=1 / ?leve=0 no endereço força ligado/desligado, ignorando o que está salvo.
+// ?debug=1 (ou F3 durante o jogo) mostra FPS e a placa de vídeo usada
+const params = new URLSearchParams(location.search);
+const forceCanvas = params.get('renderer') === 'canvas';
+const leve = params.has('leve') ? params.get('leve') === '1' : !!settings.leve;
+document.getElementById('btn-leve').textContent = `Modo leve: ${leve ? 'ligado' : 'desligado'}`;
+services.leve = leve;
+if (leve) document.body.classList.add('leve');
 
 const game = new Phaser.Game({
   type: forceCanvas ? Phaser.CANVAS : Phaser.AUTO,
@@ -31,9 +39,38 @@ const game = new Phaser.Game({
   height: 720,
   backgroundColor: '#050407',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  render: { antialias: true, pixelArt: false },
+  // high-performance: em notebook com duas placas de vídeo, pede a mais forte
+  // antialiasGL (MSAA) desligado: quase não muda o visual de sprites e pesa muito em placa fraca
+  render: { antialias: true, antialiasGL: false, pixelArt: false, powerPreference: 'high-performance' },
+  fps: leve ? { target: 30, limit: 30 } : {},
   scene: [BootScene, TitleScene, RoomScene],
 });
+
+// ------------------------------------------------------- medidor (F3)
+const perfBox = document.createElement('div');
+perfBox.id = 'perf';
+perfBox.hidden = params.get('debug') !== '1';
+document.body.appendChild(perfBox);
+let gpuName = null;
+function gpuInfo() {
+  if (gpuName) return gpuName;
+  const r = game.renderer;
+  if (!r) return '…';
+  if (r.type !== Phaser.WEBGL) return (gpuName = 'Canvas (sem WebGL)');
+  try {
+    const gl = r.gl;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    gpuName = `WebGL · ${ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)}`;
+  } catch (e) { gpuName = 'WebGL · (desconhecida)'; }
+  return gpuName;
+}
+setInterval(() => {
+  if (perfBox.hidden) return;
+  const fps = Math.round(game.loop.actualFps);
+  const c = game.canvas;
+  perfBox.textContent = `${fps} FPS${leve ? ' (modo leve)' : ''}\n${gpuInfo()}\ncanvas ${c?.width}×${c?.height} · tela ${innerWidth}×${innerHeight} · dpr ${devicePixelRatio}`;
+}, 500);
+window.addEventListener('keydown', (e) => { if (e.code === 'F3') { e.preventDefault(); perfBox.hidden = !perfBox.hidden; } });
 
 Object.assign(services, { game, audio, ui, state });
 window.__apocrifo = services; // útil para depuração no console
@@ -106,7 +143,17 @@ ui.on('readDoc', (id) => DOCS[id] && ui.reader.open(DOCS[id]));
 ui.on('title', goToTitle);
 ui.on('volume', (v) => {
   audio.setVolume(v);
-  GameState.saveSettings({ ...settings, volume: v });
+  settings.volume = v;
+  GameState.saveSettings(settings);
+});
+// troca o modo leve: salva e recarrega (o limite de FPS só muda ao iniciar o jogo)
+ui.on('leve', () => {
+  settings.leve = !leve;
+  GameState.saveSettings(settings);
+  const p = new URLSearchParams(location.search);
+  p.delete('leve');
+  const q = p.toString();
+  location.replace(location.pathname + (q ? `?${q}` : ''));
 });
 
 // erros inesperados aparecem discretamente na tela em vez de travar em silêncio

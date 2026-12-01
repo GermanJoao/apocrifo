@@ -62,6 +62,8 @@ export function prepareRig(scene, name) {
     const tKey = `${key}:t`;
     if (scene.textures.exists(tKey)) scene.textures.remove(tKey);
     scene.textures.addCanvas(tKey, cut);
+    // a peça original (1080×1080) não é mais usada: libera a memória de vídeo
+    scene.textures.remove(key);
     // contorno de baixo (para apoiar os sapatos no chão com precisão)
     const bottom = [];
     for (let x = x0; x <= x1; x += 4) {
@@ -90,6 +92,7 @@ export class Rig {
     this.scene = scene;
     this.data = scene.cache.json.get(`rig_${name}`);
     this.trims = scene.registry.get(`rig_${name}:trims`);
+    this.pecaById = Object.fromEntries(this.data.pecas.map((q) => [q.id, q]));
     this.container = scene.add.container(x, y);
     this.parts = {};
     for (const p of this.data.pecas) {
@@ -184,7 +187,7 @@ export class Rig {
   /** Transformação de uma peça numa pose: {rot (graus, anti-horário), dx, dy}. */
   _tf(poseName, id) {
     const pose = this.data.poses[poseName] || {};
-    const p = this.data.pecas.find((q) => q.id === id);
+    const p = this.pecaById[id];
     return pose[id] || (p && p.segue && pose[p.segue]) || { rot: 0, dx: 0, dy: 0 };
   }
 
@@ -232,7 +235,7 @@ export class Rig {
       if (!p.perna) continue;
       const part = this.parts[p.id];
       if (!part) continue;
-      const leg = this.data.pecas.find((q) => q.id === p.perna);
+      const leg = this.pecaById[p.perna];
       const lt = tfs[p.perna];
       const th = Phaser.Math.DegToRad(lt.rot);
       const x = leg.tornozelo[0] - leg.pivot[0];

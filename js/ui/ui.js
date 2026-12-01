@@ -410,10 +410,15 @@ export class UI {
   }
 
   setNoise(value, visible = true) {
+    // chamado a cada quadro: só mexe na página quando algo muda de verdade
+    const pct = Math.round(Math.min(1, value) * 100);
+    const key = `${visible}|${value > 0.7}|${pct}`;
+    if (key === this.noiseKey) return;
+    this.noiseKey = key;
     const el = $('noise');
     el.classList.toggle('hidden', !visible);
     el.classList.toggle('alto', value > 0.7);
-    $('noise-fill').style.width = `${Math.round(Math.min(1, value) * 100)}%`;
+    $('noise-fill').style.transform = `scaleX(${pct / 100})`;
   }
 
   whisper(text, ms = 2600) {

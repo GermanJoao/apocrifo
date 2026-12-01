@@ -39,11 +39,16 @@ export class AudioManager {
 
   async _loadFiles() {
     this.volumes = {};
-    const decode = async (url) => {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const arr = await res.arrayBuffer();
-      return new Promise((ok, fail) => this.ctx.decodeAudioData(arr, ok, fail));
+    // o mesmo arquivo usado por dois sons (ex.: amb_casa) é decodificado uma vez só
+    const cache = {};
+    const decode = (url) => {
+      cache[url] ||= (async () => {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const arr = await res.arrayBuffer();
+        return new Promise((ok, fail) => this.ctx.decodeAudioData(arr, ok, fail));
+      })();
+      return cache[url];
     };
     // ambientes primeiro (são os que mais se percebe faltando)
     const entries = Object.entries(AUDIO_FILES).sort(([a], [b]) => (b.startsWith('amb') ? 1 : 0) - (a.startsWith('amb') ? 1 : 0));

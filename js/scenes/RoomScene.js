@@ -38,8 +38,7 @@ export class RoomScene extends Phaser.Scene {
     this.leaving = false;
 
     // ---------------------------------------------------------- cenário
-    this.add.image(0, 0, room.bg).setOrigin(0, 0).setDepth(DEPTH.bg).setScale(refScale(this, room.bg));
-    this._addWear(room);
+    this._addBackground(room);
     for (const p of room.props) {
       if (p.when && !p.when(state)) continue;
       const img = this.add.image(p.x, p.y, p.key).setOrigin(0.5, 1).setDepth(p.depth ?? p.y).setScale((p.scale || 1) * refScale(this, p.key));
@@ -63,8 +62,8 @@ export class RoomScene extends Phaser.Scene {
     this.darkness = this.add.rectangle(0, 0, room.width, 720, 0x000000).setOrigin(0).setAlpha(0).setDepth(DEPTH.dark);
     this.add.image(640, 360, 'vignette').setScrollFactor(0).setDepth(DEPTH.vignette).setDisplaySize(1280, 720);
 
-    // poeira flutuando na luz
-    this.add.particles(0, 0, 'fx_dust', {
+    // poeira flutuando na luz (desligada no modo leve)
+    if (!services.leve) this.add.particles(0, 0, 'fx_dust', {
       x: { min: 0, max: room.width },
       y: { min: 80, max: 600 },
       lifespan: 9000,
@@ -133,22 +132,43 @@ export class RoomScene extends Phaser.Scene {
     if (this.runIntro) this.runScript(EVENTS.intro);
   }
 
+  /**
+   * Fundo + camadas de sujeira são desenhados UMA vez numa textura só.
+   * Antes eram 4 camadas do tamanho da tela misturadas a cada quadro,
+   * o que pesava muito em placa de vídeo fraca. O visual é o mesmo.
+   */
+  _addBackground(room) {
+    const bg = this.add.image(0, 0, room.bg).setOrigin(0, 0).setScale(refScale(this, room.bg));
+    const layers = [bg, ...(services.leve ? [] : this._addWear(room))];
+    try {
+      const rt = this.add.renderTexture(0, 0, room.width, 720).setOrigin(0, 0).setDepth(DEPTH.bg);
+      rt.draw(layers);
+      layers.forEach((l) => l.destroy());
+    } catch (e) {
+      // se a placa não suportar, fica do jeito antigo (camadas separadas)
+      console.warn('[cenário] não foi possível juntar as camadas', e);
+      bg.setDepth(DEPTH.bg);
+    }
+  }
+
   /** Camadas de sujeira/desgaste sobre parede e piso (texturas fotográficas CC0). */
   _addWear(room) {
+    const out = [];
     const wear = room.wear || {};
     const W = room.width;
     if (this.textures.exists('tex_sujeira_parede')) {
-      this.add.tileSprite(0, 0, W, 446, 'tex_sujeira_parede').setOrigin(0)
-        .setAlpha(wear.wall ?? 0.5).setDepth(DEPTH.bg + 1).setTilePosition(W * 0.37, 90);
+      out.push(this.add.tileSprite(0, 0, W, 446, 'tex_sujeira_parede').setOrigin(0)
+        .setAlpha(wear.wall ?? 0.5).setDepth(DEPTH.bg + 1).setTilePosition(W * 0.37, 90));
     }
     if (room.floor === 'wood' && this.textures.exists('tex_veios_piso')) {
-      this.add.tileSprite(0, 466, W, 254, 'tex_veios_piso').setOrigin(0)
-        .setTileScale(1.2, 0.55).setAlpha(wear.floor ?? 0.4).setDepth(DEPTH.bg + 1);
+      out.push(this.add.tileSprite(0, 466, W, 254, 'tex_veios_piso').setOrigin(0)
+        .setTileScale(1.2, 0.55).setAlpha(wear.floor ?? 0.4).setDepth(DEPTH.bg + 1));
     }
     if (this.textures.exists('tex_manchas_piso')) {
-      this.add.tileSprite(0, 466, W, 254, 'tex_manchas_piso').setOrigin(0)
-        .setTileScale(1, 0.6).setAlpha(wear.stains ?? 0.55).setDepth(DEPTH.bg + 1);
+      out.push(this.add.tileSprite(0, 466, W, 254, 'tex_manchas_piso').setOrigin(0)
+        .setTileScale(1, 0.6).setAlpha(wear.stains ?? 0.55).setDepth(DEPTH.bg + 1));
     }
+    return out;
   }
 
   _makeLight(l) {
