@@ -39,6 +39,7 @@
           <button data-action="continue" id="btn-continue">Continuar</button>
           <button data-action="fullscreen">Tela cheia</button>
           <button data-action="leve" id="btn-leve">Modo leve: desligado</button>
+          <button data-action="touch" id="btn-touch">Controles de toque: desligados</button>
           <button data-action="leonardo">Leonardo</button>
         </nav>
         <p class="hint">Use fones de ouvido. Teclado recomendado.</p>
@@ -104,6 +105,21 @@
         <p class="struggle-hint">Alterne A e D no ritmo da pulsação. Força demais faz barulho.</p>
       </section>
       <div id="whisper"></div>
+
+      <!-- Controles de toque (botão "Controles de toque" na tela inicial) -->
+      <div id="touch" aria-hidden="true">
+        <div class="touch-pad">
+          <button data-key="ArrowUp" class="t-up">▲</button>
+          <button data-key="ArrowLeft" class="t-left">◀</button>
+          <button data-key="ArrowRight" class="t-right">▶</button>
+          <button data-key="ArrowDown" class="t-down">▼</button>
+        </div>
+        <div class="touch-actions">
+          <button data-key="Escape" class="t-small">❚❚</button>
+          <button data-key="ShiftLeft" data-toggle class="t-small">devagar</button>
+          <button data-key="KeyE" class="t-e">E</button>
+        </div>
+      </div>
       <div id="toast"></div>
       <div id="controls-hint"></div>
       <div id="error" class="hidden"></div>

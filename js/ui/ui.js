@@ -329,6 +329,7 @@ export class UI {
   show(id) {
     $(id).classList.add('visible');
     this.screenOpen = ['title', 'ending', 'loading'].some((s) => $(s).classList.contains('visible'));
+    document.body.classList.toggle('screen-open', this.screenOpen);
     const first = this._visibleMenuButtons()[0];
     if (first) setTimeout(() => first.focus(), 50);
   }
@@ -336,6 +337,7 @@ export class UI {
   hide(id) {
     $(id).classList.remove('visible');
     this.screenOpen = ['title', 'ending', 'loading'].some((s) => $(s).classList.contains('visible'));
+    document.body.classList.toggle('screen-open', this.screenOpen);
   }
 
   setLoading(p) { $('loading-fill').style.width = `${Math.round(p * 100)}%`; }

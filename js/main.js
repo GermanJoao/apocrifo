@@ -8,6 +8,7 @@ import { UI } from './ui/ui.js';
 import { DOCS, DOC_TITLES } from './data/story.js';
 import { ROOMS } from './data/rooms.js';
 import { services } from './services.js';
+import { setupTouch, isTouchDevice } from './ui/touch.js';
 
 if (!window.Phaser) {
   document.getElementById('loading-text').textContent = 'Não foi possível carregar o Phaser (lib/phaser.min.js).';
@@ -146,6 +147,21 @@ ui.on('volume', (v) => {
   settings.volume = v;
   GameState.saveSettings(settings);
 });
+// controles de toque: liga/desliga na hora e fica salvo (padrão: ligado em celular/tablet)
+const showTouch = setupTouch();
+let touchOn = settings.touch ?? isTouchDevice();
+function applyTouch() {
+  showTouch(touchOn);
+  document.getElementById('btn-touch').textContent = `Controles de toque: ${touchOn ? 'ligados' : 'desligados'}`;
+}
+applyTouch();
+ui.on('touch', () => {
+  touchOn = !touchOn;
+  settings.touch = touchOn;
+  GameState.saveSettings(settings);
+  applyTouch();
+});
+
 // troca o modo leve: salva e recarrega (o limite de FPS só muda ao iniciar o jogo)
 ui.on('leve', () => {
   settings.leve = !leve;
