@@ -5,6 +5,7 @@ import { refScale } from '../assets.js';
 import { DOCS, EVENTS, INTERACTIONS, NPC_TALK, PARANOIA, afterInteraction } from '../data/story.js';
 import { Player } from '../entities/Player.js';
 import { Npc } from '../entities/Npc.js';
+import { TEXTOS } from '../data/textos.js';
 import { services } from '../services.js';
 
 const DEPTH = { bg: -1000, light: 4000, dark: 4500, fg: 5000, vignette: 5500, prompt: 6000 };
@@ -42,7 +43,6 @@ export class RoomScene extends Phaser.Scene {
     for (const p of room.props) {
       if (p.when && !p.when(state)) continue;
       const img = this.add.image(p.x, p.y, p.key).setOrigin(0.5, 1).setDepth(p.depth ?? p.y).setScale((p.scale || 1) * refScale(this, p.key));
-      if (p.key === 'cadeira_cativeiro') this.chairProp = img;
       if (p.flip) img.setFlipX(true);
       if (p.block) {
         const [w, h] = p.block;
@@ -80,13 +80,10 @@ export class RoomScene extends Phaser.Scene {
     this.player = new Player(this, sp.x, sp.y, sp.face || 1, room.floor);
     this.player.setTint(room.ambient);
     // Arthur amarrado na cadeira do porão
+    // (pose "amarrado" de personagens.js + as cordas por cima)
     if (this.roomId === 'basement' && state.flag('amarrado')) {
       this.player.setTied(true);
-      if (this.textures.exists('arthur_amarrado')) this._showTiedDrawing();
-      else this.ropes = this.add.image(sp.x, sp.y + 4, 'cordas').setOrigin(0.5, 1).setScale(0.62 * refScale(this, 'cordas')).setDepth(sp.y + 2).setTint(room.ambient);
-    }
-    if (this.roomId === 'basement' && !state.flag('amarrado') && this.chairProp && this.textures.exists('arthur_cadeira_vazia')) {
-      this._useEmptyChairDrawing();
+      this.ropes = this.add.image(sp.x, sp.y + 4, 'cordas').setOrigin(0.5, 1).setScale(0.62 * refScale(this, 'cordas')).setDepth(sp.y + 2).setTint(room.ambient);
     }
     this.bounds = { x1: 60, x2: room.width - 60 };
 
@@ -242,59 +239,19 @@ export class RoomScene extends Phaser.Scene {
     }
     for (const n of Object.values(this.npcs)) {
       if (!NPC_TALK[n.id] || n.walking) continue;
-      consider({ id: NPC_TALK[n.id], x: n.x, y: n.y, r: 110, label: `Falar com ${n.id === 'mae' ? 'a Mãe' : n.id === 'pai' ? 'o Pai' : 'a Clara'}`, npc: n });
+      consider({ id: NPC_TALK[n.id], x: n.x, y: n.y, r: 110, label: TEXTOS.interface.falarCom[n.id] || n.id, npc: n });
     }
     return best;
   }
 
-  // ------------------------------------------- Arthur amarrado (desenho)
-  /**
-   * Desenho estático do autor (assets/characters/arthur/amarrado.png), na mesma
-   * tela 1080×1080 e escala das partes do Arthur, com o chão na mesma linha.
-   */
-  _canvasTransform() {
-    const rig = this.player.rig;
-    const tela = rig ? rig.data.tela : 1080;
-    const scale = rig ? rig.baseScale * rig.scaleMul : 0.28;
-    const ground = rig ? rig.ground : 1000;
-    const cx = rig ? (rig.data.centroX || tela / 2) : 540;
-    return { scale, ox: cx / tela, oy: ground / tela };
-  }
-
-  _showTiedDrawing() {
-    const { scale, ox, oy } = this._canvasTransform();
-    const p = this.player;
-    p.sprite.setVisible(false);
-    if (this.chairProp) this.chairProp.setVisible(false);
-    const tint = this.room.ambient;
-    this.tiedImg = this.add.image(p.x, p.y, 'arthur_amarrado').setOrigin(ox, oy).setScale(scale).setDepth(p.y).setTint(tint);
-    if (this.textures.exists('arthur_amarrado_olhos')) {
-      this.tiedBlink = this.add.image(p.x, p.y, 'arthur_amarrado_olhos').setOrigin(ox, oy).setScale(scale).setDepth(p.y + 1).setTint(tint).setVisible(false);
-      this.time.addEvent({ delay: 3800, loop: true, callback: () => {
-        if (!this.tiedBlink) return;
-        this.tiedBlink.setVisible(true);
-        this.time.delayedCall(140, () => this.tiedBlink && this.tiedBlink.setVisible(false));
-      } });
-    }
-    // respiração: incha um tiquinho a partir do chão
-    this.tweens.add({ targets: [this.tiedImg, this.tiedBlink].filter(Boolean), scaleY: scale * 1.012, yoyo: true, repeat: -1, duration: 1700, ease: 'Sine.easeInOut' });
-  }
-
-  /** Tranco da cadeira no minigame (forte = errou o ritmo). */
+  /** Tranco da cadeira no minigame das cordas (forte = errou o ritmo). */
   jolt(strong) {
-    const targets = [this.tiedImg, this.tiedBlink].filter(Boolean);
-    if (!targets.length) return;
     const ang = (strong ? 2.6 : 1.2) * (Math.random() < 0.5 ? -1 : 1);
-    this.tweens.add({ targets, angle: ang, x: `+=${strong ? 5 : 2}`, duration: 70, yoyo: true, ease: 'Sine.easeOut' });
+    const dx = strong ? 5 : 2;
+    // o corpo do Arthur e as cordas balançam juntos e voltam ao lugar
+    this.tweens.add({ targets: this.player.corpo.tranco, angulo: ang, x: dx, duration: 70, yoyo: true, ease: 'Sine.easeOut' });
+    if (this.ropes) this.tweens.add({ targets: this.ropes, angle: ang, x: `+=${dx}`, duration: 70, yoyo: true, ease: 'Sine.easeOut' });
     if (strong) this.cameras.main.shake(120, 0.003);
-  }
-
-  _useEmptyChairDrawing() {
-    const { scale, ox, oy } = this._canvasTransform();
-    const c = this.chairProp;
-    const x = this.room.start.x;
-    const y = this.room.start.y;
-    c.setTexture('arthur_cadeira_vazia').setOrigin(ox, oy).setScale(scale).setPosition(x, y).setDepth(y - 2).setVisible(true);
   }
 
   /** A interação existe nesta fase? */
@@ -387,7 +344,7 @@ export class RoomScene extends Phaser.Scene {
       await fn(this.ctx);
     } catch (e) {
       console.error('[história] erro no evento', e);
-      services.ui.error(`Erro no evento: ${e.message}`);
+      services.ui.error(TEXTOS.interface.erroEvento.replace('{erro}', e.message));
     } finally {
       this.locked = Math.max(0, this.locked - 1);
     }
@@ -449,37 +406,18 @@ export class RoomScene extends Phaser.Scene {
       struggle: (opts) => ui.struggle(opts),
       roomId: () => scene.roomId,
       freePlayer: async () => {
-        if (scene.tiedImg) {
-          // desenho estático: corte rápido no escuro e ele aparece de pé ao lado da cadeira
-          await new Promise((r) => scene.tweens.add({ targets: scene.darkness, alpha: 1, duration: 350, onComplete: r }));
-          scene.tiedImg.destroy(); scene.tiedImg = null;
-          if (scene.tiedBlink) { scene.tiedBlink.destroy(); scene.tiedBlink = null; }
-          scene.player.setTied(false, 0);
-          scene.player.sprite.setVisible(true);
-          scene.player.sprite.x += 80;
-          if (scene.chairProp) {
-            if (scene.textures.exists('arthur_cadeira_vazia')) scene._useEmptyChairDrawing();
-            else scene.chairProp.setVisible(true);
-          }
-          await new Promise((r) => scene.time.delayedCall(250, r));
-          await new Promise((r) => scene.tweens.add({ targets: scene.darkness, alpha: 0, duration: 500, onComplete: r }));
-          return;
-        }
-        scene.player.setTied(false, 0.9);
-        if (scene.ropes) {
-          const ropes = scene.ropes;
-          scene.ropes = null;
-          scene.tweens.add({ targets: ropes, alpha: 0, y: ropes.y + 20, duration: 500, onComplete: () => ropes.destroy() });
-        }
-        const drop = scene.add.image(scene.player.x + 20, scene.player.y, 'cordas_chao').setOrigin(0.5, 1).setScale(refScale(scene, 'cordas_chao')).setDepth(scene.player.y - 1).setAlpha(0);
-        scene.tweens.add({ targets: drop, alpha: 1, duration: 600 });
-        await new Promise((r) => scene.time.delayedCall(1000, r));
+        // corte rápido no escuro: as cordas caem e ele aparece de pé ao lado da cadeira
+        await new Promise((r) => scene.tweens.add({ targets: scene.darkness, alpha: 1, duration: 350, onComplete: r }));
+        if (scene.ropes) { scene.ropes.destroy(); scene.ropes = null; }
+        const cx = scene.player.x;
+        const cy = scene.player.y;
+        scene.player.setTied(false);
+        scene.player.corpo.x += 80;
+        scene.add.image(cx + 20, cy, 'cordas_chao').setOrigin(0.5, 1).setScale(refScale(scene, 'cordas_chao')).setDepth(cy - 1).setTint(scene.room.ambient);
+        await new Promise((r) => scene.time.delayedCall(250, r));
+        await new Promise((r) => scene.tweens.add({ targets: scene.darkness, alpha: 0, duration: 500, onComplete: r }));
       },
       jolt: (strong) => scene.jolt(strong),
-      tieAgain: () => {
-        scene.player.setTied(true, 0.5);
-        if (!scene.ropes) scene.ropes = scene.add.image(scene.player.x, scene.player.y + 4, 'cordas').setOrigin(0.5, 1).setScale(0.62).setDepth(scene.player.y + 2);
-      },
       vulto: (x, y = 530, dir = 1) => new Promise((r) => {
         const v = scene.add.image(x, y, 'vulto').setOrigin(0.5, 1).setDepth(y - 30).setAlpha(0).setScale(0.62 * refScale(scene, 'vulto'));
         scene.tweens.add({ targets: v, alpha: 0.85, duration: 120, yoyo: true, hold: 260 });

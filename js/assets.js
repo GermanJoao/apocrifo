@@ -1,25 +1,11 @@
+import { PERSONAGENS } from './data/personagens.js';
+
 // Manifesto de todos os assets carregados pelo jogo.
 // Para trocar uma arte, substitua o arquivo PNG mantendo o nome (ou altere o
 // caminho aqui). Os números são só o tamanho de referência da arte atual;
 // o jogo usa o tamanho real do PNG que você colocar.
 
-const CHAR_W = 240;
-const CHAR_H = 424;
-// os pés dos personagens ficam em y=392 de um viewBox que começa em -24
-export const CHAR_ORIGIN_Y = (392 + 24) / CHAR_H;
-export const CHAR_SCALE = 0.66;
-
-const chars = [];
-// Arthur e Clara são montados por peças (rig.json + partes/), sem quadros desenhados
-for (let i = 0; i < 2; i++) {
-  chars.push([`mae_idle_${i}`, `assets/characters/parents/mae_idle_${i}.png`]);
-  chars.push([`pai_idle_${i}`, `assets/characters/parents/pai_idle_${i}.png`]);
-}
-// quadros de caminhada dos pais (desenhos inteiros, trocados direto pelo PNG)
-for (let i = 0; i < 4; i++) {
-  chars.push([`mae_andar_${i}`, `assets/characters/parents/mae_andar_${i}.png`]);
-  chars.push([`pai_andar_${i}`, `assets/characters/parents/pai_andar_${i}.png`]);
-}
+// Os personagens NÃO estão aqui: os desenhos deles ficam em js/data/personagens.js.
 
 const props = {
   altar_shelf: [230, 140], armchair: [180, 210], bed_clara: [400, 230], bed_guest: [440, 220],
@@ -40,7 +26,6 @@ export const BACKGROUNDS = {
 };
 
 export const IMAGE_ASSETS = [
-  ...chars.map(([k, p]) => ({ key: k, url: p, w: CHAR_W, h: CHAR_H })),
   ...Object.entries(props).map(([k, [w, h]]) => ({ key: k, url: `assets/objects/${k}.png`, w, h })),
   ...Object.entries(BACKGROUNDS).map(([k, [w, h]]) => ({ key: k, url: `assets/backgrounds/${k}.png`, w, h })),
   { key: 'glow', url: 'assets/interface/glow.png', w: 256, h: 256 },
@@ -48,17 +33,14 @@ export const IMAGE_ASSETS = [
   { key: 'key_e', url: 'assets/interface/key_e.png', w: 48, h: 48 },
 ];
 
-// Retratos usados pela caixa de diálogo (carregados como <img> pelo HTML)
-export const PORTRAITS = {
-  arthur: 'assets/characters/arthur/arthur_busto.png',
-  'arthur:worried': 'assets/characters/arthur/arthur_busto.png', // desenhe uma versão preocupada e troque aqui
-  clara: 'assets/characters/daughter/clara_busto.png',
-  'clara:stare': 'assets/characters/daughter/clara_busto.png',
-  mae: 'assets/characters/parents/mae_portrait.png',
-  'mae:open': 'assets/characters/parents/mae_portrait_open.png',
-  pai: 'assets/characters/parents/pai_portrait.png',
-  'pai:stare': 'assets/characters/parents/pai_portrait_stare.png',
-};
+// Retratos usados pela caixa de diálogo, montados a partir de personagens.js:
+//   'mae' → retratos.normal da Mãe;  'mae:open' → retratos.open da Mãe.
+export const PORTRAITS = {};
+for (const [id, p] of Object.entries(PERSONAGENS)) {
+  for (const [humor, arquivo] of Object.entries(p.retratos || {})) {
+    PORTRAITS[humor === 'normal' ? id : `${id}:${humor}`] = arquivo;
+  }
+}
 
 // Tamanho de referência de cada imagem: se o PNG novo tiver outro tamanho
 // (ex.: desenhado no dobro), o jogo reduz/aumenta para ocupar o mesmo espaço.

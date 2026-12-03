@@ -1,8 +1,9 @@
-// Carrega todas as imagens, cria as animações e trata falhas de carregamento.
+// Carrega todas as imagens e trata falhas de carregamento.
 import { IMAGE_ASSETS } from '../assets.js';
-import { NPC_TYPES } from '../data/rooms.js';
+import { PERSONAGENS, texturaDe } from '../data/personagens.js';
+import { TEXTOS } from '../data/textos.js';
 import { services } from '../services.js';
-import { loadRig, prepareRig } from '../entities/Rig.js';
+import { medirDesenho } from '../entities/Personagem.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('BootScene'); }
@@ -10,19 +11,21 @@ export class BootScene extends Phaser.Scene {
   preload() {
     this.failed = [];
     this.load.on('progress', (p) => services.ui.setLoading(p));
-    // arquivos opcionais: se não existirem, o jogo usa a versão provisória sem avisar
-    this.optional = new Set(['arthur_amarrado', 'arthur_amarrado_olhos', 'arthur_cadeira_vazia']);
+    // arquivos opcionais: se não existirem, o jogo segue sem avisar
+    this.optional = new Set();
     this.load.on('loaderror', (file) => {
       if (this.optional.has(file.key)) return;
       this.failed.push(file.key);
       console.error('[assets] falha ao carregar', file.src);
     });
-    loadRig(this, 'arthur', 'assets/characters/arthur/');
-    loadRig(this, 'clara', 'assets/characters/daughter/');
-    // Arthur amarrado na cadeira (desenho estático do autor, opcional)
-    this.load.image('arthur_amarrado', 'assets/characters/arthur/amarrado.png');
-    this.load.image('arthur_amarrado_olhos', 'assets/characters/arthur/amarrado_olhos_fechados.png');
-    this.load.image('arthur_cadeira_vazia', 'assets/characters/arthur/cadeira_vazia.png');
+    // personagens: só dois desenhos cada (olho aberto e olho fechado), ver js/data/personagens.js
+    for (const [id, p] of Object.entries(PERSONAGENS)) {
+      for (const [qual, arquivo] of Object.entries(p.desenhos)) {
+        // só o olho aberto normal é obrigatório; o resto pode faltar
+        if (qual !== 'olhoAberto') this.optional.add(texturaDe(id, qual));
+        this.load.image(texturaDe(id, qual), arquivo);
+      }
+    }
     // texturas CC0 (ambientCG) convertidas em camadas de desgaste — ver CREDITS.md
     for (const t of ['sujeira_parede', 'veios_piso', 'manchas_piso']) this.load.image(`tex_${t}`, `assets/textures/${t}.png`);
     for (const a of IMAGE_ASSETS) this.load.image(a.key, a.url);
@@ -31,7 +34,7 @@ export class BootScene extends Phaser.Scene {
   async create() {
     // substitui assets ausentes por uma textura discreta, para o jogo não travar
     for (const key of this.failed) {
-      const a = IMAGE_ASSETS.find((x) => x.key === key) || { w: 64, h: 64 };
+      const a = IMAGE_ASSETS.find((x) => x.key === key) || { w: 64, h: 160 };
       const g = this.add.graphics();
       g.fillStyle(0x1a1418, 1).fillRect(0, 0, a.w, a.h);
       g.lineStyle(2, 0x5a2a2a, 1).strokeRect(1, 1, a.w - 2, a.h - 2);
@@ -39,33 +42,16 @@ export class BootScene extends Phaser.Scene {
       g.destroy();
     }
     if (this.failed.length) {
-      services.ui.error(`Alguns arquivos não carregaram (${this.failed.join(', ')}). Rode o jogo por um servidor (veja o README).`);
+      services.ui.error(TEXTOS.interface.erroArquivos.replace('{arquivos}', this.failed.join(', ')));
     }
 
-    try { prepareRig(this, 'arthur'); } catch (e) { console.error('[rig] falha ao montar o Arthur', e); this.cache.json.remove('rig_arthur'); }
-    try { prepareRig(this, 'clara'); } catch (e) { console.error('[rig] falha ao montar a Clara', e); this.cache.json.remove('rig_clara'); }
-    this._makeAnimations();
+    // mede cada desenho agora (uma vez só), para não travar ao entrar num cômodo
+    for (const id of Object.keys(PERSONAGENS)) medirDesenho(this, texturaDe(id, 'olhoAberto'));
     this._makeEffectTextures();
 
     // espera as fontes da interface para evitar "pulo" no texto
     try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch (e) { /* ok */ }
     this.scene.start('TitleScene');
-  }
-
-  _makeAnimations() {
-    for (const [type, def] of Object.entries(NPC_TYPES)) {
-      if (def.frames.length < 2) continue; // personagem montado por peças (rig)
-      this.anims.create({
-        key: `${type}-idle`,
-        frames: [{ key: def.frames[0], duration: 1400 }, { key: def.frames[1], duration: 1600 }],
-        repeat: -1,
-      });
-      // caminhada: os quadros que existirem, em loop (~0,7 s por ciclo)
-      const walk = (def.walk || []).filter((k) => this.textures.exists(k));
-      if (walk.length) {
-        this.anims.create({ key: `${type}-walk`, frames: walk.map((key) => ({ key })), frameRate: 6, repeat: -1 });
-      }
-    }
   }
 
   _makeEffectTextures() {

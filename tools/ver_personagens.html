@@ -20,31 +20,30 @@
   #game canvas { width: 100% !important; height: auto !important; display: block; border-radius: 6px; }
   .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
   .box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .box small { color: var(--dim); font-size: 12px; }
-  .frame { width: 120px; height: 212px; background: #2a2430; border: 1px solid var(--line); display: flex; align-items: flex-end; justify-content: center; }
+  .box small { color: var(--dim); font-size: 12px; text-align: center; }
+  .frame { width: 150px; height: 150px; background: #2a2430; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
   .frame img { max-width: 100%; max-height: 100%; }
   .portrait { width: 160px; height: 174px; background: #0c0a10; border: 1px solid var(--line); }
   .portrait img { width: 100%; height: 100%; object-fit: contain; }
-  .missing { color: #e08a8a; }
   #status { color: #e08a8a; }
 </style>
 </head>
 <body>
-<h1>Personagens: verificação de animação</h1>
-<p class="sub">Usa o mesmo código do jogo. Arthur e Clara são montados por peças (rig.json + partes, js/entities/Rig.js). Mãe e Pai são quadros desenhados: parado = 2 quadros (1,4 s + 1,6 s), andando = 4 quadros a 6 por segundo. Tamanhos e velocidades iguais aos do jogo. A linha vermelha é o chão.</p>
+<h1>Personagens: tamanho, wiggle e piscada</h1>
+<p class="sub">Usa o mesmo código do jogo (js/entities/Personagem.js) e os números de js/data/personagens.js.
+Mude os números lá, salve e aperte R aqui. Em cima: todos parados lado a lado, com as linhas das categorias de tamanho.
+Embaixo: todos andando, com o micro wiggle. A linha vermelha é o chão.</p>
 
 <div class="bar">
-  <button id="reload">⟳ Recarregar imagens (R)</button>
+  <button id="reload">⟳ Recarregar (R)</button>
   <label>Velocidade <input type="range" id="speed" min="0.25" max="2" step="0.25" value="1"> <span id="speedv">1×</span></label>
   <label>Fundo
     <select id="bgsel">
       <option value="liso">liso</option>
       <option value="xadrez">xadrez (ver transparência)</option>
-      <option value="cozinha">cozinha do jogo</option>
     </select>
   </label>
   <label><input type="checkbox" id="ground" checked> linha do chão</label>
-  <label><input type="checkbox" id="flip"> espelhar</label>
   <label><input type="checkbox" id="pause"> pausar</label>
   <span class="keys">Espaço pausa · pausado, → avança um pouquinho</span>
   <span id="status"></span>
@@ -52,253 +51,155 @@
 
 <div id="game"></div>
 
-<h2>Quadros desenhados (Mãe e Pai)</h2>
+<h2>Desenhos de cada personagem</h2>
 <div class="row" id="frames"></div>
 <h2>Retratos da caixa de diálogo</h2>
 <div class="row" id="portraits"></div>
 
 <script src="../lib/phaser.min.js"></script>
 <script type="module">
-import { prepareRig, Rig } from '../js/entities/Rig.js';
-import { NPC_TYPES } from '../js/data/rooms.js';
-import { PORTRAITS, CHAR_SCALE } from '../js/assets.js';
+import { PERSONAGENS, TAMANHOS, texturaDe } from '../js/data/personagens.js';
+import { PORTRAITS } from '../js/assets.js';
+import { Personagem } from '../js/entities/Personagem.js';
 
-// ---------------------------------------------------------------- regras do jogo
-const CHAR_H = 424;                      // altura de referência dos quadros (js/assets.js)
-const FOOT = (392 + 24) / CHAR_H;        // CHAR_ORIGIN_Y: onde ficam os pés no PNG
-const DEPTH_MID = 0.965;                 // depthScale no meio do cômodo ÷ CHAR_SCALE
-const IDLE = [1.4, 1.6];                 // segundos de cada quadro parado
-const WALK_FPS = 6;
-const PARENTS = 'assets/characters/parents/';
-const CHARS = [
-  { id: 'arthur', name: 'Arthur', rig: 'assets/characters/arthur/', speed: 205, rigScale: 1 },
-  { id: 'clara', name: 'Clara', rig: 'assets/characters/daughter/', speed: 120, rigScale: NPC_TYPES.clara.rigScale || 1 },
-  { id: 'mae', name: 'Mãe', frames: true, speed: 120 },
-  { id: 'pai', name: 'Pai', frames: true, speed: 120 },
-];
+const opts = { speed: 1, paused: false, stepOnce: 0, ground: true, bg: 'liso' };
+const ids = Object.keys(PERSONAGENS);
+const W = 1280, H = 820;
+const CHAO_PARADOS = 390;   // linha do chão de cima
+const CHAO_ANDANDO = 790;   // linha do chão de baixo
+const MEIO_DO_CHAO = 601;   // o "y" usado para a perspectiva (meio do cômodo no jogo)
 
-// ------------------------------------------------------------------- layout
-const W = 1280;
-const LINEUP_H = 380;                    // primeira faixa: todos lado a lado
-const ROW_H = 330;                       // uma faixa por personagem
-const GROUND = 300;                      // chão dentro de cada faixa
-const H = LINEUP_H + ROW_H * CHARS.length;
+// caminhos relativos a esta página (ela fica em tools/)
+const url = (p) => `../${p}`;
 
-const $ = (id) => document.getElementById(id);
-const opts = { speed: 1, paused: false, stepOnce: 0, flip: false };
-let stamp = Date.now();                  // evita o navegador mostrar a versão antiga
-const v = (u) => `../${u}?v=${stamp}`;
-
-// --------------------------------------------------------------- a cena
 class Viewer extends Phaser.Scene {
   constructor() { super('Viewer'); }
 
   preload() {
-    this.load.on('loaderror', (f) => { $('status').textContent += ` ✗ ${f.src.replace(/\?v=.*/, '').replace('../', '')}`; });
-    for (const c of CHARS) {
-      if (c.rig) {
-        // mesmas chaves que o jogo usa, mas com ?v= para pegar o desenho novo
-        const key = `rig_${c.id}`;
-        this.load.json(key, v(`${c.rig}rig.json`));
-        this.load.on(`filecomplete-json-${key}`, (k, t, data) => {
-          for (const p of data.pecas) this.load.image(`${key}:${p.id}`, v(c.rig + p.arquivo));
-        });
-      } else {
-        const def = NPC_TYPES[c.id];
-        for (const f of [...def.frames, ...(def.walk || [])]) this.load.image(f, v(`${PARENTS}${f}.png`));
-      }
+    this.load.on('loaderror', (f) => { document.getElementById('status').textContent += ` faltando: ${f.src}`; });
+    for (const [id, p] of Object.entries(PERSONAGENS)) {
+      for (const [qual, arquivo] of Object.entries(p.desenhos)) this.load.image(texturaDe(id, qual), url(arquivo));
     }
-    this.load.image('bg_kitchen', v('assets/backgrounds/bg_kitchen.png'));
   }
 
   create() {
-    // fundos: liso / xadrez / cozinha
-    const g = this.make.graphics({}, false);
-    g.fillStyle(0x3a3440).fillRect(0, 0, 16, 16).fillRect(16, 16, 16, 16);
-    g.fillStyle(0x2a2430).fillRect(16, 0, 16, 16).fillRect(0, 16, 16, 16);
-    g.generateTexture('checker', 32, 32);
-    this.bgChecker = this.add.tileSprite(0, 0, W, H, 'checker').setOrigin(0).setDepth(-10);
-    this.bgRoom = this.add.container(0, 0).setDepth(-10);
-    const bands = [[0, LINEUP_H, LINEUP_H - 60]];
-    CHARS.forEach((c, i) => bands.push([LINEUP_H + i * ROW_H, ROW_H, LINEUP_H + i * ROW_H + GROUND]));
-    for (const [top, h, ground] of bands) {
-      // chão da cozinha (y≈600 no desenho) alinhado com o chão da faixa
-      const img = this.add.image(0, ground - 600, 'bg_kitchen').setOrigin(0);
-      img.setCrop(0, 600 - (ground - top), W, h);
-      this.bgRoom.add(img);
+    // sombra (a mesma do jogo)
+    const sg = this.add.graphics();
+    for (let i = 0; i < 14; i++) { const k = 1 - i / 14; sg.fillStyle(0x000000, 0.1); sg.fillEllipse(128, 32, 240 * k + 16, 56 * k + 6); }
+    sg.generateTexture('fx_shadow', 256, 64);
+    sg.destroy();
+
+    this.bg = this.add.graphics().setDepth(-10);
+    this.guides = this.add.graphics().setDepth(-5);
+    this.labels = [];
+    this._drawBg();
+
+    // --- em cima: parados, lado a lado
+    const passo = 220;
+    const x0 = W / 2 - ((ids.length - 1) * passo) / 2 + 150;
+    this.parados = ids.map((id, i) => {
+      const p = new Personagem(this, id, x0 + i * passo, CHAO_PARADOS, -1);
+      p.perspectivaY = MEIO_DO_CHAO;
+      this.add.text(p.x, CHAO_PARADOS + 8, `${PERSONAGENS[id].nome}\n${PERSONAGENS[id].tamanho}`, { fontSize: '13px', color: '#a89c88', align: 'center' }).setOrigin(0.5, 0);
+      return p;
+    });
+    // poses extras (ex.: Arthur amarrado), à esquerda dos parados
+    let xp = x0 - passo;
+    for (const id of ids) {
+      for (const qual of Object.keys(PERSONAGENS[id].desenhos)) {
+        if (!qual.endsWith('OlhoAberto')) continue;
+        const pose = qual.slice(0, -'OlhoAberto'.length);
+        const p = new Personagem(this, id, xp, CHAO_PARADOS, -1);
+        p.perspectivaY = MEIO_DO_CHAO;
+        p.setPose(pose);
+        this.parados.push(p);
+        this.add.text(xp, CHAO_PARADOS + 8, `${PERSONAGENS[id].nome}\n${pose}`, { fontSize: '13px', color: '#a89c88', align: 'center' }).setOrigin(0.5, 0);
+        xp -= passo * 0.8;
+      }
     }
 
-    this.lines = this.add.graphics().setDepth(1000);
-    this.actors = [];
-
-    // faixa 1: todos lado a lado, para comparar alturas
-    const lineupGround = LINEUP_H - 60;
-    this.add.text(16, 12, 'Todos lado a lado (comparar alturas)', { fontSize: '18px', color: '#e6dcc8' });
-    CHARS.forEach((c, i) => {
-      const a = this.makeActor(c, 220 + i * 260, lineupGround, 'idle');
-      this.add.text(a.x, lineupGround + 12, c.name, { fontSize: '16px', color: '#a89c88' }).setOrigin(0.5, 0);
+    // --- embaixo: andando de um lado para o outro
+    this.andando = ids.map((id, i) => {
+      const p = new Personagem(this, id, 120 + i * 300, CHAO_ANDANDO, 1);
+      p.perspectivaY = MEIO_DO_CHAO;
+      p.dir = i % 2 ? -1 : 1;
+      return p;
     });
-    this.grounds = [lineupGround];
-
-    // uma faixa por personagem: parado, andando no lugar, andando pelo cômodo
-    CHARS.forEach((c, i) => {
-      const top = LINEUP_H + i * ROW_H;
-      const ground = top + GROUND;
-      this.grounds.push(ground);
-      this.add.rectangle(0, top, W, 1, 0x3a3346).setOrigin(0);
-      this.add.text(16, top + 10, c.name + (c.rig ? '  (peças)' : '  (quadros)'), { fontSize: '18px', color: '#e6dcc8' });
-      this.add.text(160, ground + 8, 'parado', { fontSize: '13px', color: '#a89c88' }).setOrigin(0.5, 0);
-      this.add.text(400, ground + 8, 'andando no lugar', { fontSize: '13px', color: '#a89c88' }).setOrigin(0.5, 0);
-      this.add.text(920, ground + 8, `andando pelo cômodo (${c.speed} px/s, como no jogo)`, { fontSize: '13px', color: '#a89c88' }).setOrigin(0.5, 0);
-      this.makeActor(c, 160, ground, 'idle');
-      this.makeActor(c, 400, ground, 'walk');
-      const w = this.makeActor(c, 620, ground, 'walk');
-      w.travel = { min: 620, max: 1200, dir: 1 };
-    });
-    this.applyOptions();
   }
 
-  /** Cria um personagem do jeito que o jogo cria. */
-  makeActor(c, x, y, mode) {
-    const a = { c, x, y, mode, face: -1, t: 0 };
-    if (c.rig) {
-      if (!this.rigReady) this.rigReady = {};
-      if (!(c.id in this.rigReady)) {
-        try { this.rigReady[c.id] = !!prepareRig(this, c.id); } catch (e) { console.error(e); this.rigReady[c.id] = false; }
-      }
-      if (!this.rigReady[c.id]) {
-        a.obj = this.add.text(x, y - 120, `rig de ${c.name} não carregou`, { color: '#e08a8a' }).setOrigin(0.5);
-      } else {
-        a.rig = new Rig(this, c.id, x, y);
-        a.rig.setScaleMul(DEPTH_MID * c.rigScale);
-        a.rig.setWalking(mode === 'walk', 1);
-        a.obj = a.rig.container;
+  _drawBg() {
+    const g = this.bg;
+    g.clear();
+    if (opts.bg === 'xadrez') {
+      for (let y = 0; y < H; y += 20) for (let x = 0; x < W; x += 20) {
+        g.fillStyle(((x + y) / 20) % 2 ? 0x3a3346 : 0x2a2430, 1).fillRect(x, y, 20, 20);
       }
     } else {
-      const def = NPC_TYPES[c.id];
-      const src = this.textures.get(def.frames[0]).getSourceImage();
-      const scale = (def.scale || 1) * (CHAR_H / src.height) * CHAR_SCALE * DEPTH_MID;
-      a.obj = this.add.image(x, y, def.frames[0]).setOrigin(0.5, FOOT).setScale(scale);
-      a.frames = mode === 'walk' && def.walk ? def.walk : def.frames;
+      g.fillStyle(0x2a2430, 1).fillRect(0, 0, W, H);
     }
-    this.actors.push(a);
-    return a;
+    // linhas das categorias de tamanho (a partir do chão de cima)
+    const gd = this.guides;
+    gd.clear();
+    this.labels.forEach((l) => l.destroy());
+    this.labels = [];
+    for (const [nome, altura] of Object.entries(TAMANHOS)) {
+      const y = CHAO_PARADOS - altura;
+      gd.lineStyle(1, 0x6a5f78, 0.8).lineBetween(150, y, W - 20, y);
+      this.labels.push(this.add.text(10, y - 8, `${nome} (${altura})`, { fontSize: '12px', color: '#a89c88' }));
+    }
+    if (opts.ground) {
+      gd.lineStyle(2, 0xc0392b, 1).lineBetween(0, CHAO_PARADOS, W, CHAO_PARADOS).lineBetween(0, CHAO_ANDANDO, W, CHAO_ANDANDO);
+    }
   }
 
   update(time, delta) {
-    let dt = opts.paused ? 0 : Math.min(delta, 50) / 1000 * opts.speed;
-    if (opts.stepOnce) { dt = opts.stepOnce; opts.stepOnce = 0; }
-
-    for (const a of this.actors) {
-      if (!a.obj) continue;
-      a.t += dt;
-      // andando de um lado para o outro
-      if (a.travel && dt) {
-        a.x += a.travel.dir * a.c.speed * dt;
-        if (a.x > a.travel.max) { a.x = a.travel.max; a.travel.dir = -1; }
-        if (a.x < a.travel.min) { a.x = a.travel.min; a.travel.dir = 1; }
-        a.face = a.travel.dir;
-        a.obj.x = a.x;
-      }
-      const face = (a.travel ? a.face : -1) * (opts.flip ? -1 : 1);
-      if (a.rig) {
-        a.rig.setFace(face);
-        a.rig.update(dt);
-      } else if (a.frames) {
-        let i;
-        if (a.mode === 'walk') i = Math.floor(a.t * WALK_FPS) % a.frames.length;
-        else i = (a.t % (IDLE[0] + IDLE[1])) < IDLE[0] ? 0 : 1;
-        a.obj.setTexture(a.frames[i]);
-        a.obj.setFlipX(face < 0);
-      }
-    }
-  }
-
-  applyOptions() {
-    const bg = $('bgsel').value;
-    this.cameras.main.setBackgroundColor(0x2a2430);
-    this.bgChecker.setVisible(bg === 'xadrez');
-    this.bgRoom.setVisible(bg === 'cozinha');
-    this.lines.clear();
-    if ($('ground').checked) {
-      this.lines.lineStyle(1, 0xc0392b, 0.8);
-      for (const y of this.grounds) this.lines.lineBetween(0, y, W, y);
+    let dt = Math.min(delta, 50) / 1000;
+    if (opts.paused) { dt = opts.stepOnce; opts.stepOnce = 0; }
+    dt *= opts.speed;
+    for (const p of this.parados) p.atualizar(dt, 0);
+    for (const p of this.andando) {
+      const v = (PERSONAGENS[p.id].velocidade || 120) * dt;
+      p.x += p.dir * v;
+      if (p.x > W - 60) p.dir = -1;
+      if (p.x < 60) p.dir = 1;
+      p.face = p.dir;
+      p.atualizar(dt, v);
     }
   }
 }
 
-// --------------------------------------------------------------- iniciar
-let game = null;
-function start() {
-  $('status').textContent = '';
-  if (game) game.destroy(true);
-  stamp = Date.now();
-  game = new Phaser.Game({
-    type: Phaser.AUTO,
-    parent: 'game',
-    width: W,
-    height: H,
-    backgroundColor: '#2a2430',
-    render: { antialias: true, antialiasGL: false },
-    scale: { mode: Phaser.Scale.NONE },
-    scene: [Viewer],
-  });
-  buildHtml();
-}
-
-// quadros soltos e retratos (HTML simples)
-function buildHtml() {
-  const frames = $('frames');
-  frames.innerHTML = '';
-  const list = [];
-  for (const id of ['mae', 'pai', 'clara']) {
-    const def = NPC_TYPES[id];
-    list.push(...def.frames, ...(def.walk || []));
-  }
-  for (const f of list) {
-    const folder = f.startsWith('clara') ? 'assets/characters/daughter/' : PARENTS;
-    frames.appendChild(cell('frame', v(`${folder}${f}.png`), f + (f.startsWith('clara') ? ' (só se o rig falhar)' : '')));
-  }
-  const portraits = $('portraits');
-  portraits.innerHTML = '';
-  const seen = new Set();
-  for (const [k, src] of Object.entries(PORTRAITS)) {
-    portraits.appendChild(cell('portrait', v(src), seen.has(src) ? `${k} (mesmo arquivo)` : k));
-    seen.add(src);
-  }
-}
-
-function cell(cls, src, label) {
-  const b = document.createElement('div');
-  b.className = 'box';
-  const f = document.createElement('div');
-  f.className = cls;
-  const img = new Image();
-  img.src = src;
-  const s = document.createElement('small');
-  s.textContent = label;
-  img.onerror = () => { s.innerHTML = `<span class="missing">${label}: não encontrado</span>`; };
-  f.appendChild(img);
-  b.append(f, s);
-  return b;
-}
-
-// --------------------------------------------------------------- controles
-const scene = () => game?.scene.getScene('Viewer');
-$('speed').oninput = (e) => { opts.speed = Number(e.target.value); $('speedv').textContent = `${opts.speed}×`; };
-$('bgsel').onchange = () => scene()?.applyOptions();
-$('ground').onchange = () => scene()?.applyOptions();
-$('flip').onchange = (e) => { opts.flip = e.target.checked; };
-$('pause').onchange = (e) => { opts.paused = e.target.checked; };
-$('reload').onclick = start;
-window.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
-  if (e.key === 'r' || e.key === 'R') start();
-  if (e.key === ' ') { e.preventDefault(); $('pause').click(); }
-  if (e.key === 'ArrowRight' && opts.paused) opts.stepOnce = 1 / 12;
+const jogo = new Phaser.Game({
+  // ?canvas=1 no endereço força o modo Canvas (máquinas sem WebGL)
+  type: new URLSearchParams(location.search).get('canvas') === '1' ? Phaser.CANVAS : Phaser.AUTO, parent: 'game', width: W, height: H, backgroundColor: '#2a2430',
+  scene: [Viewer],
 });
 
-start();
+// --- desenhos e retratos em HTML
+const frames = document.getElementById('frames');
+for (const [id, p] of Object.entries(PERSONAGENS)) {
+  for (const [qual, arquivo] of Object.entries(p.desenhos)) {
+    frames.insertAdjacentHTML('beforeend',
+      `<div class="box"><div class="frame"><img src="${url(arquivo)}"></div><small>${p.nome} · ${qual}<br>${arquivo.split('/').pop()}</small></div>`);
+  }
+}
+const portraits = document.getElementById('portraits');
+for (const [k, src] of Object.entries(PORTRAITS)) {
+  portraits.insertAdjacentHTML('beforeend', `<div class="box"><div class="portrait"><img src="${url(src)}"></div><small>${k}</small></div>`);
+}
+
+// --- controles
+const $ = (id) => document.getElementById(id);
+$('reload').onclick = () => location.reload();
+$('speed').oninput = (e) => { opts.speed = Number(e.target.value); $('speedv').textContent = `${opts.speed}×`; };
+$('pause').onchange = (e) => { opts.paused = e.target.checked; };
+$('ground').onchange = (e) => { opts.ground = e.target.checked; game().scene.getScene('Viewer')._drawBg(); };
+$('bgsel').onchange = (e) => { opts.bg = e.target.value; game().scene.getScene('Viewer')._drawBg(); };
+const game = () => jogo;
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'r' || e.key === 'R') location.reload();
+  if (e.code === 'Space') { e.preventDefault(); opts.paused = !opts.paused; $('pause').checked = opts.paused; }
+  if (e.key === 'ArrowRight' && opts.paused) opts.stepOnce = 1 / 12;
+});
 </script>
 </body>
 </html>

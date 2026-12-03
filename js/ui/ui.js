@@ -2,13 +2,16 @@
 // diálogo, leitor de documentos, menus, avisos e transições.
 
 import { PORTRAITS } from '../assets.js';
+import { PERSONAGENS } from '../data/personagens.js';
+import { TEXTOS_INTERFACE, TEXTOS_ITENS } from '../data/textos.js';
 
 const $ = (id) => document.getElementById(id);
 
-const SPEAKER_NAMES = { arthur: 'Arthur', clara: 'Clara', mae: 'Mãe', pai: 'Pai', voz: '???' };
+// nomes na caixa de diálogo: vêm de personagens.js (e o da `voz` de textos.js)
+const SPEAKER_NAMES = { ...Object.fromEntries(Object.entries(PERSONAGENS).map(([id, p]) => [id, p.nome])), voz: TEXTOS_INTERFACE.nomeVoz };
 const ADVANCE_KEYS = ['KeyE', 'Space', 'Enter', 'NumpadEnter'];
 const ITEM_ICONS = { molho: 'molho_chaves', key: 'chave_pequena' };
-const ITEM_NAMES = { jornal: 'Jornal velho', arame: 'Cabide de arame', chave_porao: 'Chave do porão', molho: 'Molho de chaves', key: 'Chave pequena' };
+const ITEM_NAMES = TEXTOS_ITENS; // nomes dos itens: textos.js
 
 /** Converte *texto* em destaque e escapa HTML. Devolve lista de caracteres. */
 function parseMarkup(text) {
@@ -66,7 +69,7 @@ class Dialogue {
       } else {
         this.el.classList.add('no-portrait');
       }
-      this.nameEl.textContent = isNarr ? '' : isThought ? 'Arthur' : (SPEAKER_NAMES[who] || who);
+      this.nameEl.textContent = isNarr ? '' : isThought ? SPEAKER_NAMES.arthur : (SPEAKER_NAMES[who] || who);
 
       this.chars = parseMarkup(text);
       this.shown = 0;
@@ -356,7 +359,7 @@ export class UI {
     list.classList.add('hidden');
     list.innerHTML = docs.length
       ? docs.map((id) => `<button data-doc="${id}">${docTitles[id] || id}</button>`).join('')
-      : '<span class="empty">Nenhum documento ainda.</span>';
+      : `<span class="empty">${TEXTOS_INTERFACE.pausa.semDocumentos}</span>`;
     list.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => this.emit('readDoc', b.dataset.doc)));
     this.show('pause');
   }
@@ -383,7 +386,7 @@ export class UI {
   controlsHint(show) {
     const el = $('controls-hint');
     el.innerHTML = show
-      ? '<kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> andar &nbsp; <kbd>W</kbd><kbd>S</kbd> profundidade<br><kbd>E</kbd> interagir &nbsp; <kbd>Shift</kbd> devagar &nbsp; <kbd>Esc</kbd> pausa'
+      ? TEXTOS_INTERFACE.dicaControles
       : '';
   }
 

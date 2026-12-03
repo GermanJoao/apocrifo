@@ -16,40 +16,25 @@ Cenários (fundo do cômodo: parede, piso, portas, quadros). Altura 720; a largu
 | `bg_livingroom.png` | 2300×720 |
 | `title_bg.png` | 1376×768 |
 
-## `assets/characters/arthur/`
-Arthur: busto do diálogo. O corpo é montado com as partes (ver README).
-**Retratos de diálogo** (de todos os personagens): quadro em pé na proporção ~0,91 (ex.: 512×561), com a cabeça e o colarinho ocupando o quadro, sem muito espaço vazio em volta.
+## Personagens (`assets/characters/…`)
+Cada personagem tem só **dois desenhos de corpo inteiro**: olho aberto e olho fechado, na mesma tela e com o corpo na mesma posição (só os olhos mudam). Pose casual, parado. Pode ser de qualquer tamanho: o jogo mede o desenho, põe os pés no chão e ajusta a altura pela categoria de tamanho.
+Os caminhos, tamanhos e o jeito de andar ficam em **`js/data/personagens.js`** — para trocar um desenho, mude o caminho lá (ou salve por cima com o mesmo nome).
+Poses extras seguem o mesmo esquema (ex.: o Arthur amarrado), na mesma tela e tamanho do desenho normal.
+**Retratos de diálogo**: quadro em pé na proporção ~0,91 (ex.: 512×561), com a cabeça e o colarinho ocupando o quadro.
 
-| arquivo | tamanho |
+| arquivo | o que é |
 |---|---|
-| `arthur_busto.png` | 512×561 |
+| `arthur/Arthur_OlhoAberto.png` / `Arthur_OlhoFechado.png` | Arthur em pé (1080×1080) |
+| `arthur/Arthur_Amarrado_OlhoAberto.png` / `Arthur_Amarrado_OlhoFechado.png` | Arthur sentado e amarrado no porão (1080×1080, provisório) |
+| `arthur/arthur_busto.png` | retrato do diálogo (512×561) |
+| `daughter/Clara_OlhoAberto.png` / `Clara_OlhoFechado.png` | Clara em pé (1080×1080, provisório) |
+| `daughter/clara_busto.png` | retrato do diálogo (512×560) |
+| `parents/mae_andar_1.png` | Mãe em pé (240×424); ainda sem versão de olho fechado |
+| `parents/mae_portrait.png` | retrato do diálogo (512×556) |
+| `parents/pai_andar_1.png` | Pai em pé (240×424); ainda sem versão de olho fechado |
+| `parents/pai_portrait.png` | retrato do diálogo (512×556) |
 
-## `assets/characters/daughter/`
-Clara: o corpo do jogo vem das partes em `clara_partes/` (tela 1080×1080, vista de frente; rig gerado por `tools/build_clara_rig.py`). O retrato do diálogo é `clara_busto.png` (512×560). Os `clara_idle_*` e `clara_portrait_*` antigos só servem de reserva se o rig falhar.
-
-| arquivo | tamanho |
-|---|---|
-| `clara_idle_0.png` | 240×424 |
-| `clara_idle_1.png` | 240×424 |
-| `clara_portrait_smile.png` | 512×556 |
-| `clara_portrait_stare.png` | 512×556 |
-| `clara_busto.png` | 512×560 |
-
-## `assets/characters/parents/`
-Mãe e Pai (provisório): desenhos INTEIROS, sem partes. `idle_0/1` = parado (respiração, alterna devagar); `andar_0..3` = caminhada em loop (6 quadros por segundo): 0 = contato (uma perna à frente), 1 = passagem (a outra perna passa com o pé no ar), 2 = contato com a outra perna à frente, 3 = passagem. Todos no mesmo tamanho de tela (240×424 ou maior, na mesma proporção), olhando para a DIREITA, com os pés na mesma linha (y≈392 de 424) — o jogo espelha quando eles andam para a esquerda. Basta substituir o PNG.
-
-| arquivo | tamanho |
-|---|---|
-| `mae_idle_0.png` | 240×424 |
-| `mae_idle_1.png` | 240×424 |
-| `mae_andar_0.png` … `mae_andar_3.png` | 240×424 |
-| `mae_portrait.png` | 512×556 |
-| `mae_portrait_open.png` | 512×556 |
-| `pai_idle_0.png` | 240×424 |
-| `pai_idle_1.png` | 240×424 |
-| `pai_andar_0.png` … `pai_andar_3.png` | 240×424 |
-| `pai_portrait.png` | 512×556 |
-| `pai_portrait_stare.png` | 512×556 |
+As fichas de personagem (`Ficha…png`, `arthur_character_sheet.png`) são só referência; o jogo não usa.
 
 ## `assets/documents/`
 Imagens que aparecem no leitor de documentos.
@@ -151,6 +136,3 @@ Texturas de desgaste e papel (CC0).
 | `papel_velho.jpg` | 768×768 |
 | `sujeira_parede.png` | 512×512 |
 | `veios_piso.png` | 512×512 |
-
-## `assets/characters/arthur/partes/`
-Partes do Arthur (tela 1080×1080). Ver README → "Personagens desenhados por partes".

@@ -9,9 +9,21 @@ import { DOCS, DOC_TITLES } from './data/story.js';
 import { ROOMS } from './data/rooms.js';
 import { services } from './services.js';
 import { setupTouch, isTouchDevice } from './ui/touch.js';
+import { TEXTOS_INTERFACE as TI } from './data/textos.js';
+
+// Textos do HTML (index.html) que têm data-texto="caminho" vêm de textos.js
+const textoEm = (caminho) => caminho.split('.').reduce((o, k) => o?.[k], TI);
+for (const el of document.querySelectorAll('[data-texto]')) {
+  const t = textoEm(el.dataset.texto);
+  if (typeof t === 'string') el.textContent = t;
+}
+for (const el of document.querySelectorAll('[data-texto-html]')) {
+  const t = textoEm(el.dataset.textoHtml);
+  if (typeof t === 'string') el.innerHTML = t;
+}
 
 if (!window.Phaser) {
-  document.getElementById('loading-text').textContent = 'Não foi possível carregar o Phaser (lib/phaser.min.js).';
+  document.getElementById('loading-text').textContent = TI.erroPhaser;
   throw new Error('Phaser ausente');
 }
 
@@ -29,7 +41,7 @@ const state = new GameState();
 const params = new URLSearchParams(location.search);
 const forceCanvas = params.get('renderer') === 'canvas';
 const leve = params.has('leve') ? params.get('leve') === '1' : !!settings.leve;
-document.getElementById('btn-leve').textContent = `Modo leve: ${leve ? 'ligado' : 'desligado'}`;
+document.getElementById('btn-leve').textContent = leve ? TI.titulo.modoLeveLigado : TI.titulo.modoLeveDesligado;
 services.leve = leve;
 if (leve) document.body.classList.add('leve');
 
@@ -152,7 +164,7 @@ const showTouch = setupTouch();
 let touchOn = settings.touch ?? isTouchDevice();
 function applyTouch() {
   showTouch(touchOn);
-  document.getElementById('btn-touch').textContent = `Controles de toque: ${touchOn ? 'ligados' : 'desligados'}`;
+  document.getElementById('btn-touch').textContent = touchOn ? TI.titulo.toqueLigado : TI.titulo.toqueDesligado;
 }
 applyTouch();
 ui.on('touch', () => {
@@ -173,5 +185,5 @@ ui.on('leve', () => {
 });
 
 // erros inesperados aparecem discretamente na tela em vez de travar em silêncio
-window.addEventListener('error', (e) => ui.error(`Erro: ${e.message}`));
-window.addEventListener('unhandledrejection', (e) => ui.error(`Erro: ${e.reason?.message || e.reason}`));
+window.addEventListener('error', (e) => ui.error(TI.erro.replace('{erro}', e.message)));
+window.addEventListener('unhandledrejection', (e) => ui.error(TI.erro.replace('{erro}', e.reason?.message || e.reason)));

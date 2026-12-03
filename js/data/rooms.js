@@ -7,7 +7,8 @@
 //  - block: [largura, profundidade] da área sólida no chão, centrada em x e
 //    terminando em y (o Arthur não atravessa).
 //  - interactables: pontos no chão perto dos quais o jogador pode apertar E.
-//    "icon" é onde o indicador aparece; "action" é a função em story.js.
+//    "icon" é onde o indicador aparece; o que acontece está em story.js
+//    (mesmo id) e o texto do rótulo em textos.js (TEXTOS_LUGARES).
 //  - door: leva a outro cômodo (a story pode bloquear com "check").
 //
 // Fases da demo:
@@ -17,11 +18,12 @@
 //  - Fase 2 (dia): todo o resto. Interações com fase: 1 somem.
 //  - props/interactables podem ter when: (state) => boolean.
 
+import { TEXTOS_LUGARES } from './textos.js';
+
 export const WALK = { yMin: 512, yMax: 690 };
 
 export const ROOMS = {
   basement: {
-    name: 'Porão',
     bg: 'bg_basement',
     width: 1500,
     floor: 'concrete',
@@ -46,21 +48,20 @@ export const ROOMS = {
       { x: 1405, y: 270, r: 90, color: 0xffcf8a, alpha: 0.3 },
     ],
     interactables: [
-      { id: 'bs_ropes', fase: 1, x: 620, y: 640, icon: [620, 330], label: 'Forçar as cordas', r: 60, when: (s) => s.flag('amarrado') },
-      { id: 'bs_boxes', fase: 1, x: 200, y: 545, icon: [200, 270], label: 'Caixas' },
-      { id: 'bs_shelf', fase: 1, x: 440, y: 530, icon: [440, 190], label: 'Prateleira' },
-      { id: 'bs_window', fase: 1, x: 325, y: 530, icon: [325, 150], label: 'Janela' },
-      { id: 'bs_chair', fase: 1, x: 690, y: 650, icon: [620, 380], label: 'Cadeira', when: (s) => !s.flag('amarrado') },
-      { id: 'bs_heater', fase: 1, x: 780, y: 530, icon: [780, 200], label: 'Aquecedor' },
-      { id: 'bs_wall', fase: 1, x: 975, y: 560, icon: [975, 160], label: 'Parede de tijolos' },
-      { id: 'bs_mattress', fase: 1, x: 1150, y: 550, icon: [1150, 400], label: 'Colchonete' },
-      { id: 'bs_stairs', fase: 1, x: 1190, y: 600, icon: [1300, 330], label: 'Escada', door: { to: 'kitchen', spawn: { x: 1500, y: 540, face: -1 } } },
+      { id: 'bs_ropes', fase: 1, x: 620, y: 640, icon: [620, 330], r: 60, when: (s) => s.flag('amarrado') },
+      { id: 'bs_boxes', fase: 1, x: 200, y: 545, icon: [200, 270] },
+      { id: 'bs_shelf', fase: 1, x: 440, y: 530, icon: [440, 190] },
+      { id: 'bs_window', fase: 1, x: 325, y: 530, icon: [325, 150] },
+      { id: 'bs_chair', fase: 1, x: 690, y: 650, icon: [620, 380], when: (s) => !s.flag('amarrado') },
+      { id: 'bs_heater', fase: 1, x: 780, y: 530, icon: [780, 200] },
+      { id: 'bs_wall', fase: 1, x: 975, y: 560, icon: [975, 160] },
+      { id: 'bs_mattress', fase: 1, x: 1150, y: 550, icon: [1150, 400] },
+      { id: 'bs_stairs', fase: 1, x: 1190, y: 600, icon: [1300, 330], door: { to: 'kitchen', spawn: { x: 1500, y: 540, face: -1 } } },
     ],
     start: { x: 620, y: 640, face: -1 },
   },
 
   guestroom: {
-    name: 'Quarto de hóspedes',
     bg: 'bg_guestroom',
     width: 1600,
     floor: 'wood',
@@ -79,20 +80,19 @@ export const ROOMS = {
       { x: 320, y: 215, r: 160, color: 0x6a88ff, alpha: 0.18 },
     ],
     interactables: [
-      { id: 'gr_window', x: 320, y: 530, icon: [320, 112], label: 'Janela' },
-      { id: 'gr_nightstand', x: 430, y: 530, icon: [420, 228], label: 'Criado-mudo' },
-      { id: 'gr_mirror', x: 658, y: 530, icon: [658, 124], label: 'Marca na parede' },
-      { id: 'gr_bed', x: 640, y: 650, icon: [640, 380], label: 'Cama', r: 140 },
-      { id: 'gr_drawings', x: 960, y: 530, icon: [960, 140], label: 'Desenhos' },
-      { id: 'gr_wardrobe', x: 1165, y: 530, icon: [1165, 140], label: 'Guarda-roupa' },
-      { id: 'gr_chair', x: 1320, y: 640, icon: [1320, 410], label: 'Cadeira' },
-      { id: 'gr_door', x: 1440, y: 530, icon: [1440, 170], label: 'Porta', door: { to: 'hallway', spawn: { x: 180, y: 560, face: 1 } } },
+      { id: 'gr_window', x: 320, y: 530, icon: [320, 112] },
+      { id: 'gr_nightstand', x: 430, y: 530, icon: [420, 228] },
+      { id: 'gr_mirror', x: 658, y: 530, icon: [658, 124] },
+      { id: 'gr_bed', x: 640, y: 650, icon: [640, 380], r: 140 },
+      { id: 'gr_drawings', x: 960, y: 530, icon: [960, 140] },
+      { id: 'gr_wardrobe', x: 1165, y: 530, icon: [1165, 140] },
+      { id: 'gr_chair', x: 1320, y: 640, icon: [1320, 410] },
+      { id: 'gr_door', x: 1440, y: 530, icon: [1440, 170], door: { to: 'hallway', spawn: { x: 180, y: 560, face: 1 } } },
     ],
     start: { x: 720, y: 660, face: 1 },
   },
 
   hallway: {
-    name: 'Corredor',
     bg: 'bg_hallway',
     width: 2200,
     floor: 'wood',
@@ -123,21 +123,20 @@ export const ROOMS = {
       { x: 1750, y: 195, r: 170, color: 0x6a88ff, alpha: 0.15 },
     ],
     interactables: [
-      { id: 'hw_door_guest', x: 180, y: 530, icon: [180, 170], label: 'Quarto de hóspedes', door: { to: 'guestroom', spawn: { x: 1440, y: 560, face: -1 } } },
-      { id: 'hw_photo_family', fases: [1, 2], x: 530, y: 530, icon: [530, 112], label: 'Foto de família' },
-      { id: 'hw_photo_old', fases: [1, 2], x: 676, y: 530, icon: [676, 130], label: 'Foto antiga' },
-      { id: 'hw_door_clara', x: 820, y: 530, icon: [820, 170], label: 'Quarto da Clara', door: { to: 'clara_room', spawn: { x: 130, y: 560, face: 1 } } },
-      { id: 'hw_sampler', fases: [1, 2], x: 1150, y: 530, icon: [1150, 110], label: 'Bordado' },
-      { id: 'hw_clock', fases: [1, 2], x: 1290, y: 528, icon: [1290, 130], label: 'Relógio' },
-      { id: 'hw_door_bath', fases: [1, 2], x: 1480, y: 530, icon: [1480, 172], label: 'Banheiro' },
-      { id: 'hw_phone', fases: [1, 2], x: 1760, y: 530, icon: [1760, 250], label: 'Telefone' },
-      { id: 'hw_arch', x: 2080, y: 530, icon: [2080, 130], label: 'Sala de estar', door: { to: 'livingroom', spawn: { x: 120, y: 560, face: 1 } } },
+      { id: 'hw_door_guest', x: 180, y: 530, icon: [180, 170], door: { to: 'guestroom', spawn: { x: 1440, y: 560, face: -1 } } },
+      { id: 'hw_photo_family', fases: [1, 2], x: 530, y: 530, icon: [530, 112] },
+      { id: 'hw_photo_old', fases: [1, 2], x: 676, y: 530, icon: [676, 130] },
+      { id: 'hw_door_clara', x: 820, y: 530, icon: [820, 170], door: { to: 'clara_room', spawn: { x: 130, y: 560, face: 1 } } },
+      { id: 'hw_sampler', fases: [1, 2], x: 1150, y: 530, icon: [1150, 110] },
+      { id: 'hw_clock', fases: [1, 2], x: 1290, y: 528, icon: [1290, 130] },
+      { id: 'hw_door_bath', fases: [1, 2], x: 1480, y: 530, icon: [1480, 172] },
+      { id: 'hw_phone', fases: [1, 2], x: 1760, y: 530, icon: [1760, 250] },
+      { id: 'hw_arch', x: 2080, y: 530, icon: [2080, 130], door: { to: 'livingroom', spawn: { x: 120, y: 560, face: 1 } } },
     ],
     start: { x: 180, y: 560, face: 1 },
   },
 
   clara_room: {
-    name: 'Quarto da Clara',
     bg: 'bg_clara_room',
     width: 1500,
     floor: 'wood',
@@ -157,19 +156,18 @@ export const ROOMS = {
     ],
     npcs: [{ id: 'clara', key: 'clara', x: 575, y: 596, face: -1, when: (s) => s.flag('door_unlocked') && !s.flag('ending') }],
     interactables: [
-      { id: 'cr_door', x: 120, y: 530, icon: [120, 170], label: 'Corredor', door: { to: 'hallway', spawn: { x: 820, y: 560, face: 1 } } },
-      { id: 'cr_bed', x: 330, y: 660, icon: [250, 420], label: 'Pelúcias', r: 140 },
-      { id: 'cr_window', x: 475, y: 530, icon: [475, 112], label: 'Janela' },
-      { id: 'cr_shrine', x: 740, y: 530, icon: [740, 90], label: 'Mural de fotos' },
-      { id: 'cr_dollhouse', x: 1050, y: 575, icon: [1050, 240], label: 'Casa de bonecas' },
-      { id: 'cr_poster', x: 1180, y: 530, icon: [1180, 112], label: 'Pôster' },
-      { id: 'cr_desk', x: 1300, y: 530, icon: [1280, 360], label: 'Escrivaninha' },
+      { id: 'cr_door', x: 120, y: 530, icon: [120, 170], door: { to: 'hallway', spawn: { x: 820, y: 560, face: 1 } } },
+      { id: 'cr_bed', x: 330, y: 660, icon: [250, 420], r: 140 },
+      { id: 'cr_window', x: 475, y: 530, icon: [475, 112] },
+      { id: 'cr_shrine', x: 740, y: 530, icon: [740, 90] },
+      { id: 'cr_dollhouse', x: 1050, y: 575, icon: [1050, 240] },
+      { id: 'cr_poster', x: 1180, y: 530, icon: [1180, 112] },
+      { id: 'cr_desk', x: 1300, y: 530, icon: [1280, 360] },
     ],
     start: { x: 130, y: 560, face: 1 },
   },
 
   livingroom: {
-    name: 'Sala de estar',
     bg: 'bg_livingroom',
     width: 2300,
     floor: 'wood',
@@ -204,21 +202,20 @@ export const ROOMS = {
       npcs: [],
     },
     interactables: [
-      { id: 'lr_arch', x: 110, y: 530, icon: [110, 130], label: 'Corredor', door: { to: 'hallway', spawn: { x: 2060, y: 560, face: -1 } } },
-      { id: 'lr_tv', fases: [1, 2], x: 430, y: 530, icon: [430, 250], label: 'Televisão' },
-      { id: 'lr_sofa', fases: [1, 2], x: 760, y: 530, icon: [760, 300], label: 'Sofá' },
-      { id: 'lr_table', fases: [1, 2], x: 600, y: 650, icon: [600, 500], label: 'Mesinha', r: 130 },
-      { id: 'lr_portrait', fases: [1, 2], x: 900, y: 530, icon: [900, 60], label: 'Retrato' },
-      { id: 'lr_bookshelf', x: 1420, y: 530, icon: [1420, 60], label: 'Estante do pai', r: 150 },
-      { id: 'lr_window', x: 1665, y: 530, icon: [1665, 100], label: 'Janela' },
-      { id: 'lr_front_door', fases: [1, 2], x: 1880, y: 530, icon: [1880, 160], label: 'Porta da frente' },
-      { id: 'lr_door_kitchen', x: 2190, y: 530, icon: [2190, 170], label: 'Cozinha', door: { to: 'kitchen', spawn: { x: 120, y: 560, face: 1 } } },
+      { id: 'lr_arch', x: 110, y: 530, icon: [110, 130], door: { to: 'hallway', spawn: { x: 2060, y: 560, face: -1 } } },
+      { id: 'lr_tv', fases: [1, 2], x: 430, y: 530, icon: [430, 250] },
+      { id: 'lr_sofa', fases: [1, 2], x: 760, y: 530, icon: [760, 300] },
+      { id: 'lr_table', fases: [1, 2], x: 600, y: 650, icon: [600, 500], r: 130 },
+      { id: 'lr_portrait', fases: [1, 2], x: 900, y: 530, icon: [900, 60] },
+      { id: 'lr_bookshelf', x: 1420, y: 530, icon: [1420, 60], r: 150 },
+      { id: 'lr_window', x: 1665, y: 530, icon: [1665, 100] },
+      { id: 'lr_front_door', fases: [1, 2], x: 1880, y: 530, icon: [1880, 160] },
+      { id: 'lr_door_kitchen', x: 2190, y: 530, icon: [2190, 170], door: { to: 'kitchen', spawn: { x: 120, y: 560, face: 1 } } },
     ],
     start: { x: 120, y: 560, face: 1 },
   },
 
   kitchen: {
-    name: 'Cozinha',
     bg: 'bg_kitchen',
     width: 1700,
     floor: 'tile',
@@ -252,24 +249,24 @@ export const ROOMS = {
       { id: 'pai', key: 'pai', x: 300, y: 640, face: 1, when: (s) => s.flag('pai_moved') && !s.flag('ending') },
     ],
     interactables: [
-      { id: 'kt_door', x: 110, y: 530, icon: [110, 170], label: 'Sala de estar', door: { to: 'livingroom', spawn: { x: 2180, y: 560, face: -1 } } },
-      { id: 'kt_hook', fase: 1, x: 228, y: 530, icon: [228, 200], label: 'Ganchos' },
-      { id: 'kt_drawer', x: 330, y: 530, icon: [330, 380], label: 'Gaveta' },
-      { id: 'kt_stove', x: 500, y: 530, icon: [565, 300], label: 'Fogão' },
-      { id: 'kt_table', fases: [1, 2], x: 800, y: 690, icon: [800, 420], label: 'Mesa posta', r: 150 },
-      { id: 'kt_jars', fases: [1, 2], x: 985, y: 530, icon: [985, 108], label: 'Potes' },
-      { id: 'kt_calendar', fases: [1, 2], x: 1185, y: 530, icon: [1185, 112], label: 'Calendário' },
-      { id: 'kt_fridge', fases: [1, 2], x: 1340, y: 530, icon: [1340, 160], label: 'Geladeira' },
-      { id: 'kt_basement', x: 1500, y: 530, icon: [1500, 170], label: 'Porta do porão', door: { to: 'basement', spawn: { x: 1190, y: 600, face: -1 } } },
+      { id: 'kt_door', x: 110, y: 530, icon: [110, 170], door: { to: 'livingroom', spawn: { x: 2180, y: 560, face: -1 } } },
+      { id: 'kt_hook', fase: 1, x: 228, y: 530, icon: [228, 200] },
+      { id: 'kt_drawer', x: 330, y: 530, icon: [330, 380] },
+      { id: 'kt_stove', x: 500, y: 530, icon: [565, 300] },
+      { id: 'kt_table', fases: [1, 2], x: 800, y: 690, icon: [800, 420], r: 150 },
+      { id: 'kt_jars', fases: [1, 2], x: 985, y: 530, icon: [985, 108] },
+      { id: 'kt_calendar', fases: [1, 2], x: 1185, y: 530, icon: [1185, 112] },
+      { id: 'kt_fridge', fases: [1, 2], x: 1340, y: 530, icon: [1340, 160] },
+      { id: 'kt_basement', x: 1500, y: 530, icon: [1500, 170], door: { to: 'basement', spawn: { x: 1190, y: 600, face: -1 } } },
     ],
     start: { x: 120, y: 560, face: 1 },
   },
 };
 
-// Dados visuais das personagens não jogáveis
-export const NPC_TYPES = {
-  // scale: altura relativa ao Arthur (os adultos são mais altos)
-  clara: { frames: [], name: 'Clara', scale: 0.98 }, // montada por peças (rig); sem quadros de reserva
-  mae: { frames: ['mae_idle_0', 'mae_idle_1'], walk: ['mae_andar_0', 'mae_andar_1', 'mae_andar_2', 'mae_andar_3'], name: 'Mãe', scale: 1.08 },
-  pai: { frames: ['pai_idle_0', 'pai_idle_1'], walk: ['pai_andar_0', 'pai_andar_1', 'pai_andar_2', 'pai_andar_3'], name: 'Pai', scale: 1.14 },
-};
+// Nomes dos cômodos e rótulos das interações vêm de js/data/textos.js
+// (TEXTOS_LUGARES). Aqui eles são copiados para dentro de cada cômodo.
+for (const [id, room] of Object.entries(ROOMS)) {
+  const t = TEXTOS_LUGARES[id] || {};
+  room.name = t.nome || id;
+  for (const it of room.interactables) it.label = t.coisas?.[it.id] ?? it.id;
+}
